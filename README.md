@@ -15,32 +15,31 @@ My research interests include embodied intelligence, reinforcement learning, gen
 <br clear="right" />
 
 ## Selected Publications
+1. **FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning**  
+   Shan Zhong, et al.. *IEEE Transactions on Pattern Analysis and Machine Intelligence（TPAMI）*. [paper](https://arxiv.org/abs/2510.22686)
 
-1. **Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning**  
+2. **Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning**  
    Shan Zhong, et al.. *IEEE Transactions on Industrial Electronics*, 2026. [paper](https://doi.org/10.1109/TIE.2026.3699885)
 
-2. **MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization**  
+3. **MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization**  
    Shan Zhong, Gang Wang, Jingkui Zhang, et al.. *Information Fusion*, 129:104026, 2026. [paper](https://doi.org/10.1016/j.inffus.2025.104026) / [code](https://github.com/smartXiaoz/MAD3PG)
 
-3. **Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering**  
+4. **Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering**  
    Shan Zhong, Gang Wang, Kah Chan Teh, Jiacheng He, Tee Hiang Cheng, Bei Peng. *IEEE Transactions on Neural Networks and Learning Systems*, 2025. [paper](https://doi.org/10.1109/TNNLS.2025.3553872) / [code](https://github.com/smartXiaoz/GS-RAF)
 
-4. **Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm**  
+5. **Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm**  
    Shan Zhong, Bei Peng, Ziyi Wang, et al.. *IEEE Transactions on Systems, Man, and Cybernetics: Systems*, 55(6):4076–4090, 2025. [paper](https://doi.org/10.1109/TSMC.2025.3547378)
 
-5. **Kalman Filtering Based on Dynamic Perception of Measurement Noise**  
+6. **Kalman Filtering Based on Dynamic Perception of Measurement Noise**  
    Shan Zhong, Bei Peng, Jiacheng He, et al.. *Mechanical Systems and Signal Processing*, 213:111343, 2024. [paper](https://doi.org/10.1016/j.ymssp.2024.111343) / [code](https://github.com/smartXiaoz/DAKF)
 
-6. **Robust Adaptive Filtering Based on M-estimation-based Minimum Error Entropy Criterion**  
+7. **Robust Adaptive Filtering Based on M-estimation-based Minimum Error Entropy Criterion**  
    Shan Zhong, Ziyi Wang, Gang Wang, et al.. *Information Sciences*, 658:120026, 2024. [paper](https://doi.org/10.1016/j.ins.2023.120026) / [code](https://github.com/smartXiaoz/MMEE)
 
-7. **A Pseudolinear Maximum Correntropy Kalman Filter Framework for Bearings-Only Target Tracking**  
+8. **A Pseudolinear Maximum Correntropy Kalman Filter Framework for Bearings-Only Target Tracking**  
    Shan Zhong, Bei Peng, Li Ouyang, et al.. *IEEE Sensors Journal*, 23(17):19524–19538, 2023. [paper](https://doi.org/10.1109/JSEN.2023.3283863)
 
-### Preprint
 
-**FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning**  
-   Shan Zhong, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng. *arXiv:2510.22686*, 2025. [paper](https://arxiv.org/abs/2510.22686)
 
 ## Selected Awards
 
