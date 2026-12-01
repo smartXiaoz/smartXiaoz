@@ -1,53 +1,136 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
-  <title>钟山 Zhong Shan</title>
-  <style>
-    :root { --background:#fff; --text:#1f2328; --border:#d1d9e0; --link:#0969da; }
-    @media (prefers-color-scheme:dark) { :root { --background:#0d1117; --text:#f0f6fc; --border:#3d444d; --link:#4493f8; } }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--background); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-size:16px; line-height:1.55; }
-    main { width:min(100% - 40px,900px); margin:56px auto 80px; }
-    .avatar { float:right; width:180px; height:180px; margin:0 0 24px 40px; object-fit:cover; }
-    h1 { margin:0 0 8px; font-size:2.2rem; line-height:1.2; }
-    h2 { margin:36px 0 16px; padding-bottom:7px; font-size:1.45rem; line-height:1.3; border-bottom:1px solid var(--border); }
-    h3 { margin:26px 0 12px; font-size:1.15rem; }
-    p { margin:0 0 16px; }
-    a { color:var(--link); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .position { margin-bottom:12px; } .links { margin-bottom:24px; } .clear { clear:both; }
-    ol,ul { margin:0 0 16px; padding-left:2em; } ol>li { margin-bottom:16px; } li p { margin:4px 0 0; }
-    @media (max-width:620px) { main { width:min(100% - 32px,900px); margin-top:32px; } .avatar { float:none; display:block; width:150px; height:150px; margin:0 0 24px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>钟山 Zhong Shan · UESTC</title>
+<meta name="description" content="Embodied intelligence, reinforcement learning, and generative models.">
+<meta property="og:title" content="钟山 Zhong Shan · UESTC">
+<meta property="og:description" content="Embodied intelligence, reinforcement learning, and generative models.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230d9488'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Georgia,serif' fill='white' text-anchor='middle'%3E钟%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fbfbfa; --ink:#0b1422; --muted:#4b5a72; --faint:#7b8aa0;
+  --line:rgba(11,20,34,.12); --accent:#0d9488; --accent-2:#4f46e5;
+  --glow:rgba(13,148,136,.10); --chip:rgba(255,255,255,.65);
+  --shadow:0 30px 60px -32px rgba(11,20,34,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#070b12; --ink:#eef2f8; --muted:#9fadc2; --faint:#6f7e93;
+    --line:rgba(255,255,255,.12); --accent:#5eead4; --accent-2:#9aa8ff;
+    --glow:rgba(94,234,212,.08); --chip:rgba(255,255,255,.03);
+    --shadow:0 30px 60px -32px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.7 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",
+       "PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(900px 520px at 92% -12%, var(--glow), transparent 62%),
+    radial-gradient(720px 460px at -12% 4%, var(--glow), transparent 60%);
+  background-repeat:no-repeat;
+}
+::selection{background:var(--accent); color:var(--bg)}
+.wrap{width:min(100% - 48px,860px); margin:0 auto; padding:76px 0 96px}
+.hero{display:flex; align-items:center; justify-content:space-between; gap:52px}
+.eyebrow{margin:0 0 20px; font-size:11.5px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--accent)}
+h1{margin:0; font-family:ui-serif,Georgia,"Songti SC","Noto Serif CJK SC",serif; font-size:clamp(38px,6.4vw,58px); font-weight:600; line-height:1.04; letter-spacing:-.022em}
+h1 span{font-size:.58em; font-weight:500; color:var(--muted); margin-left:.3em; letter-spacing:.06em}
+.tagline{margin:18px 0 0; max-width:34em; font-size:17.5px; line-height:1.65; color:var(--muted)}
+.links{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px}
+.links a{display:inline-flex; align-items:center; padding:8px 17px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-size:13.5px; letter-spacing:.01em; transition:color .18s,border-color .18s,background .18s}
+.links a:hover{border-color:var(--accent); color:var(--accent); background:var(--chip)}
+.portrait{flex:none; width:184px; height:184px; padding:7px; border:1px solid var(--line); border-radius:50%; box-shadow:var(--shadow)}
+.portrait img{display:block; width:100%; height:100%; border-radius:50%; object-fit:cover}
+.lede{margin-top:56px}
+.lede p{margin:0 0 18px; font-size:16.5px; line-height:1.8; color:var(--muted)}
+.lede p:first-child{color:var(--ink); font-size:17.5px}
+section{margin-top:72px}
+h2{display:flex; align-items:center; gap:18px; margin:0 0 30px; font-size:11.5px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--faint)}
+h2::after{content:""; flex:1; height:1px; background:var(--line)}
+h2 b{font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums}
+.research{display:grid; gap:0}
+.research article{padding:20px 0; border-top:1px solid var(--line)}
+.research article:first-child{border-top:0; padding-top:0}
+.research h3{margin:0 0 6px; font-size:17px; font-weight:600; letter-spacing:-.01em}
+.research p{margin:0; font-size:15.5px; color:var(--muted)}
+.research .work{margin-top:10px; font-size:12.5px; color:var(--faint); letter-spacing:.02em}
+.pubs{list-style:none; margin:0; padding:0; counter-reset:pub}
+.pubs li{counter-increment:pub; display:grid; grid-template-columns:58px 1fr; gap:18px; padding:22px 0; border-top:1px solid var(--line)}
+.pubs li:first-child{border-top:0; padding-top:0}
+.pubs li::before{content:counter(pub,decimal-leading-zero); padding-top:3px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; color:var(--faint); font-variant-numeric:tabular-nums}
+.pub-body{min-width:0}
+.pub-title{margin:0 0 8px; font-size:16.5px; font-weight:600; line-height:1.5; letter-spacing:-.005em}
+.pub-authors{margin:0 0 7px; font-size:13.5px; color:var(--faint)}
+.pub-authors b{color:var(--muted); font-weight:600}
+.pub-meta{margin:0; font-size:13px; color:var(--muted)}
+.pub-meta em{color:var(--ink)}
+.pub-meta a{margin-left:16px; color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--accent) 40%, transparent)}
+.pub-meta a:hover{border-bottom-color:var(--accent)}
+.repos{list-style:none; margin:0; padding:0}
+.repos li{display:grid; grid-template-columns:150px 1fr; gap:18px; padding:14px 0; border-top:1px solid var(--line); font-size:15px}
+.repos li:first-child{border-top:0; padding-top:0}
+.repos a{font-weight:600; color:var(--ink); text-decoration:none; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14px}
+.repos a:hover{color:var(--accent)}
+.repos span{color:var(--muted)}
+.awards{list-style:none; margin:0; padding:0}
+.awards li{display:grid; grid-template-columns:64px 1fr; gap:18px; padding:13px 0; border-top:1px solid var(--line); font-size:15px; color:var(--muted)}
+.awards li:first-child{border-top:0; padding-top:0}
+.awards time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; color:var(--faint); padding-top:2px}
+.service p{margin:0 0 10px; font-size:15.5px; color:var(--muted)}
+.service em{color:var(--ink)}
+footer{margin-top:88px; padding-top:26px; border-top:1px solid var(--line); font-size:12.5px; color:var(--faint); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+footer a{color:var(--faint)}
+@media (max-width:720px){
+  .wrap{padding-top:44px}
+  .hero{flex-direction:column-reverse; align-items:flex-start; gap:30px}
+  .portrait{width:132px; height:132px}
+  .pubs li{grid-template-columns:40px 1fr; gap:12px}
+  .repos li, .awards li{grid-template-columns:1fr; gap:2px}
+  section{margin-top:56px}
+}
+@media print{
+  body{background:#fff; color:#000}
+  .wrap{padding:0; width:100%}
+  .links, footer{display:none}
+  section{break-inside:avoid}
+}
+</style>
 </head>
 <body>
-  <!-- Generated from profile.json by scripts/build_profile.py. -->
-  <main>
-    <img class="avatar" src="assets/avatar.png" alt="钟山 Zhong Shan" />
-    <h1>钟山 Zhong Shan</h1>
-    <p class="position"><strong>Associate Researcher (副研究员)</strong><br /><a href="https://en.uestc.edu.cn/">University of Electronic Science and Technology of China (电子科技大学)</a></p>
-    <p class="links"><a href="mailto:202211040927@std.uestc.edu.cn">Email</a> / <a href="https://github.com/smartXiaoz">GitHub</a> / <a href="https://orcid.org/0009-0007-0802-0902">ORCID</a></p>
-    <p>I am an Associate Researcher at the University of Electronic Science and Technology of China (UESTC). I received my Ph.D. in Mechanical Engineering (Robotics) from UESTC under the supervision of Prof. Bei Peng. From 2024 to 2025, I was a CSC-sponsored visiting Ph.D. researcher at Nanyang Technological University, working with Prof. Tee Hiang Cheng.</p>
-<p>My research interests include embodied intelligence, reinforcement learning, generative models, and signal processing. My current work focuses on diffusion- and flow-based reinforcement learning, multimodal policy and value representations, entropy estimation for exploration, and robust estimation under non-Gaussian noise.</p>
-    <div class="clear"></div>
-    <h2>Selected Publications</h2>
-    <ol><li><strong>Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning</strong><p>Shan Zhong, et al.. <em>IEEE Transactions on Industrial Electronics</em>, 2026. <a href="https://doi.org/10.1109/TIE.2026.3699885">paper</a></p></li>
-<li><strong>MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization</strong><p>Shan Zhong, Gang Wang, Jingkui Zhang, et al.. <em>Information Fusion</em>, 129:104026, 2026. <a href="https://doi.org/10.1016/j.inffus.2025.104026">paper</a> / <a href="https://github.com/smartXiaoz/MAD3PG">code</a></p></li>
-<li><strong>Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering</strong><p>Shan Zhong, Gang Wang, Kah Chan Teh, Jiacheng He, Tee Hiang Cheng, Bei Peng. <em>IEEE Transactions on Neural Networks and Learning Systems</em>, 2025. <a href="https://doi.org/10.1109/TNNLS.2025.3553872">paper</a> / <a href="https://github.com/smartXiaoz/GS-RAF">code</a></p></li>
-<li><strong>Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm</strong><p>Shan Zhong, Bei Peng, Ziyi Wang, et al.. <em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>, 55(6):4076–4090, 2025. <a href="https://doi.org/10.1109/TSMC.2025.3547378">paper</a></p></li>
-<li><strong>Kalman Filtering Based on Dynamic Perception of Measurement Noise</strong><p>Shan Zhong, Bei Peng, Jiacheng He, et al.. <em>Mechanical Systems and Signal Processing</em>, 213:111343, 2024. <a href="https://doi.org/10.1016/j.ymssp.2024.111343">paper</a> / <a href="https://github.com/smartXiaoz/DAKF">code</a></p></li>
-<li><strong>Robust Adaptive Filtering Based on M-estimation-based Minimum Error Entropy Criterion</strong><p>Shan Zhong, Ziyi Wang, Gang Wang, et al.. <em>Information Sciences</em>, 658:120026, 2024. <a href="https://doi.org/10.1016/j.ins.2023.120026">paper</a> / <a href="https://github.com/smartXiaoz/MMEE">code</a></p></li>
-<li><strong>A Pseudolinear Maximum Correntropy Kalman Filter Framework for Bearings-Only Target Tracking</strong><p>Shan Zhong, Bei Peng, Li Ouyang, et al.. <em>IEEE Sensors Journal</em>, 23(17):19524–19538, 2023. <a href="https://doi.org/10.1109/JSEN.2023.3283863">paper</a></p></li></ol>
-    <h3>Preprint</h3><p><strong>FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning</strong><p>Shan Zhong, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng. <em>arXiv:2510.22686</em>, 2025. <a href="https://arxiv.org/abs/2510.22686">paper</a></p></p>
-    <h2>Selected Awards</h2><ul><li>Young Scientists Talent Cultivation Project — Doctoral Program, China Association for Science and Technology, 2025</li>
-<li>National Graduate Scholarship, 2025</li>
-<li>First Prize, Tencent Kaiwu AI Agent Challenge, 2025</li>
-<li>CSC Scholarship, 2024</li>
-<li>First place among university teams nationwide, Air–Underwater Confrontation Intelligent Agent Challenge, 2024</li></ul>
-    <h2>Patents and Academic Service</h2><p>I have filed five invention patents, two of which have been granted. I serve as a reviewer for journals including <em>IEEE Transactions on Neural Networks and Learning Systems</em> and <em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>.</p>
-  </main>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Associate Researcher · UESTC</p>
+      <h1>Shan Zhong <span>钟山</span></h1>
+      <p class="tagline">Embodied intelligence, reinforcement learning, and generative models.</p>
+      <nav class="links"><a href="mailto:202211040927@std.uestc.edu.cn">Email</a><a href="https://github.com/smartXiaoz">GitHub</a><a href="https://orcid.org/0009-0007-0802-0902">ORCID</a></nav>
+    </div>
+    <div class="portrait"><img src="assets/avatar-round.png" alt="钟山 Zhong Shan"></div>
+  </header>
+
+  <div class="lede"><p>I am an Associate Researcher at the University of Electronic Science and Technology of China (UESTC). I received my Ph.D. in Mechanical Engineering (Robotics) from UESTC under the supervision of Prof. Bei Peng. From 2024 to 2025, I was a CSC-sponsored visiting Ph.D. researcher at Nanyang Technological University, working with Prof. Tee Hiang Cheng.</p>
+<p>My research interests include embodied intelligence, reinforcement learning, generative models, and signal processing. My current work focuses on diffusion- and flow-based reinforcement learning, multimodal policy and value representations, entropy estimation for exploration, and robust estimation under non-Gaussian noise.</p></div>
+
+  <section><h2><b>01</b> Research</h2><div class="research"><article><h3>Diffusion &amp; Flow-based Reinforcement Learning</h3><p>Generative critics and policies trained by diffusion and flow matching, with entropy estimation driving exploration.</p><p class='work'>FlowCritic · Information Potential · MAD3PG</p></article>
+<article><h3>Robust Estimation under Non-Gaussian Noise</h3><p>Entropy- and correntropy-based filtering that stays stable under heavy-tailed noise and outliers.</p><p class='work'>GS-RAF · MMEE · DAKF</p></article>
+<article><h3>Embodied Intelligence</h3><p>Agents that learn from interaction, coupling generative modelling with control in physical systems.</p><p class='work'>MAD3PG</p></article></div></section>
+<section><h2><b>02</b> Selected Publications</h2><ol class="pubs"><li><div class='pub-body'><p class="pub-title">FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning</p><p class="pub-authors"><b>Shan Zhong</b>, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng.</p><p class="pub-meta"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 2026<a href="https://doi.org/10.1109/TPAMI.2026.3728663">Paper</a><a href="https://github.com/smartXiaoz/kalman_flowc">Code</a></p></div></li><li><div class='pub-body'><p class="pub-title">Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning</p><p class="pub-authors"><b>Shan Zhong</b>, et al.</p><p class="pub-meta"><em>IEEE Transactions on Industrial Electronics</em>, 2026<a href="https://doi.org/10.1109/TIE.2026.3699885">Paper</a></p></div></li><li><div class='pub-body'><p class="pub-title">MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization</p><p class="pub-authors"><b>Shan Zhong</b>, Gang Wang, Jingkui Zhang, et al.</p><p class="pub-meta"><em>Information Fusion</em>, 129:104026, 2026<a href="https://doi.org/10.1016/j.inffus.2025.104026">Paper</a><a href="https://github.com/smartXiaoz/MAD3PG">Code</a></p></div></li><li><div class='pub-body'><p class="pub-title">Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering</p><p class="pub-authors"><b>Shan Zhong</b>, Gang Wang, Kah Chan Teh, Jiacheng He, Tee Hiang Cheng, Bei Peng.</p><p class="pub-meta"><em>IEEE Transactions on Neural Networks and Learning Systems</em>, 2025<a href="https://doi.org/10.1109/TNNLS.2025.3553872">Paper</a><a href="https://github.com/smartXiaoz/GS-RAF">Code</a></p></div></li><li><div class='pub-body'><p class="pub-title">Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm</p><p class="pub-authors"><b>Shan Zhong</b>, Bei Peng, Ziyi Wang, et al.</p><p class="pub-meta"><em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>, 55(6):4076–4090, 2025<a href="https://doi.org/10.1109/TSMC.2025.3547378">Paper</a></p></div></li><li><div class='pub-body'><p class="pub-title">Kalman Filtering Based on Dynamic Perception of Measurement Noise</p><p class="pub-authors"><b>Shan Zhong</b>, Bei Peng, Jiacheng He, et al.</p><p class="pub-meta"><em>Mechanical Systems and Signal Processing</em>, 213:111343, 2024<a href="https://doi.org/10.1016/j.ymssp.2024.111343">Paper</a><a href="https://github.com/smartXiaoz/DAKF">Code</a></p></div></li><li><div class='pub-body'><p class="pub-title">Robust Adaptive Filtering Based on M-estimation-based Minimum Error Entropy Criterion</p><p class="pub-authors"><b>Shan Zhong</b>, Ziyi Wang, Gang Wang, et al.</p><p class="pub-meta"><em>Information Sciences</em>, 658:120026, 2024<a href="https://doi.org/10.1016/j.ins.2023.120026">Paper</a><a href="https://github.com/smartXiaoz/MMEE">Code</a></p></div></li><li><div class='pub-body'><p class="pub-title">A Pseudolinear Maximum Correntropy Kalman Filter Framework for Bearings-Only Target Tracking</p><p class="pub-authors"><b>Shan Zhong</b>, Bei Peng, Li Ouyang, et al.</p><p class="pub-meta"><em>IEEE Sensors Journal</em>, 23(17):19524–19538, 2023<a href="https://doi.org/10.1109/JSEN.2023.3283863">Paper</a></p></div></li></ol></section>
+<section><h2><b>03</b> Open Source</h2><ul class="repos"><li><a href="https://github.com/smartXiaoz/kalman_flowc">kalman_flowc</a><span>Reference implementation of FlowCritic — value estimation with flow matching for reinforcement learning.</span></li><li><a href="https://github.com/smartXiaoz/MAD3PG">MAD3PG</a><span>Multi-agent deep denoising diffusion policy gradient framework (Information Fusion, 2026).</span></li><li><a href="https://github.com/smartXiaoz/GS-RAF">GS-RAF</a><span>Graph-based online models for adaptive filtering under non-Gaussian noise.</span></li><li><a href="https://github.com/smartXiaoz/DAKF">DAKF</a><span>Kalman filtering based on dynamic perception of measurement noise.</span></li><li><a href="https://github.com/smartXiaoz/MMEE">MMEE</a><span>Robust adaptive filtering with an M-estimation-based minimum error entropy criterion.</span></li></ul></section>
+<section><h2><b>04</b> Honors &amp; Awards</h2><ul class="awards"><li><time>2025</time><span>Young Scientists Talent Cultivation Project — Doctoral Program, China Association for Science and Technology</span></li><li><time>2025</time><span>National Graduate Scholarship</span></li><li><time>2025</time><span>First Prize, Tencent Kaiwu AI Agent Challenge</span></li><li><time>2024</time><span>CSC Scholarship</span></li><li><time>2024</time><span>First place among university teams nationwide, Air–Underwater Confrontation Intelligent Agent Challenge</span></li></ul></section>
+<section class="service"><h2><b>05</b> Academic Service</h2><p>Five invention patents filed, two granted.</p><p>Reviewer for <em>IEEE Transactions on Neural Networks and Learning Systems</em>, <em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>.</p></section>
+
+  <footer>
+    <span>Associate Researcher (副研究员) · University of Electronic Science and Technology of China (电子科技大学)</span>
+    <span><a href="https://github.com/smartXiaoz">github.com/smartXiaoz</a></span>
+  </footer>
+</main>
 </body>
 </html>

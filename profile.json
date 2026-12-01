@@ -1,5 +1,7 @@
 {
   "name": "钟山 Zhong Shan",
+  "display_name": "Shan Zhong",
+  "chinese_name": "钟山",
   "title": "Associate Researcher (副研究员)",
   "institution": {
     "name": "University of Electronic Science and Technology of China (电子科技大学)",
@@ -10,11 +12,46 @@
   "github": "https://github.com/smartXiaoz",
   "orcid": "0009-0007-0802-0902",
   "avatar": "assets/avatar.png",
+  "tagline": "Embodied intelligence, reinforcement learning, and generative models.",
+  "banner": {
+    "eyebrow": "Associate Researcher · UESTC",
+    "tags": [
+      "Diffusion & Flow RL",
+      "Multimodal Policies",
+      "Entropy Estimation",
+      "Robust Estimation"
+    ]
+  },
   "bio": [
     "I am an Associate Researcher at the University of Electronic Science and Technology of China (UESTC). I received my Ph.D. in Mechanical Engineering (Robotics) from UESTC under the supervision of Prof. Bei Peng. From 2024 to 2025, I was a CSC-sponsored visiting Ph.D. researcher at Nanyang Technological University, working with Prof. Tee Hiang Cheng.",
     "My research interests include embodied intelligence, reinforcement learning, generative models, and signal processing. My current work focuses on diffusion- and flow-based reinforcement learning, multimodal policy and value representations, entropy estimation for exploration, and robust estimation under non-Gaussian noise."
   ],
+  "research": [
+    {
+      "title": "Diffusion & Flow-based Reinforcement Learning",
+      "description": "Generative critics and policies trained by diffusion and flow matching, with entropy estimation driving exploration.",
+      "work": "FlowCritic · Information Potential · MAD3PG"
+    },
+    {
+      "title": "Robust Estimation under Non-Gaussian Noise",
+      "description": "Entropy- and correntropy-based filtering that stays stable under heavy-tailed noise and outliers.",
+      "work": "GS-RAF · MMEE · DAKF"
+    },
+    {
+      "title": "Embodied Intelligence",
+      "description": "Agents that learn from interaction, coupling generative modelling with control in physical systems.",
+      "work": "MAD3PG"
+    }
+  ],
   "publications": [
+    {
+      "title": "FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning",
+      "authors": "Shan Zhong, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng",
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "details": "2026",
+      "paper": "https://doi.org/10.1109/TPAMI.2026.3728663",
+      "code": "https://github.com/smartXiaoz/kalman_flowc"
+    },
     {
       "title": "Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning",
       "authors": "Shan Zhong, et al.",
@@ -69,13 +106,32 @@
       "paper": "https://doi.org/10.1109/JSEN.2023.3283863"
     }
   ],
-  "preprints": [
+  "preprints": [],
+  "open_source": [
     {
-      "title": "FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning",
-      "authors": "Shan Zhong, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng",
-      "venue": "arXiv:2510.22686",
-      "details": "2025",
-      "paper": "https://arxiv.org/abs/2510.22686"
+      "name": "kalman_flowc",
+      "url": "https://github.com/smartXiaoz/kalman_flowc",
+      "description": "Reference implementation of FlowCritic — value estimation with flow matching for reinforcement learning."
+    },
+    {
+      "name": "MAD3PG",
+      "url": "https://github.com/smartXiaoz/MAD3PG",
+      "description": "Multi-agent deep denoising diffusion policy gradient framework (Information Fusion, 2026)."
+    },
+    {
+      "name": "GS-RAF",
+      "url": "https://github.com/smartXiaoz/GS-RAF",
+      "description": "Graph-based online models for adaptive filtering under non-Gaussian noise."
+    },
+    {
+      "name": "DAKF",
+      "url": "https://github.com/smartXiaoz/DAKF",
+      "description": "Kalman filtering based on dynamic perception of measurement noise."
+    },
+    {
+      "name": "MMEE",
+      "url": "https://github.com/smartXiaoz/MMEE",
+      "description": "Robust adaptive filtering with an M-estimation-based minimum error entropy criterion."
     }
   ],
   "awards": [
@@ -85,5 +141,11 @@
     "CSC Scholarship, 2024",
     "First place among university teams nationwide, Air–Underwater Confrontation Intelligent Agent Challenge, 2024"
   ],
-  "patents_and_service": "I have filed five invention patents, two of which have been granted. I serve as a reviewer for journals including IEEE Transactions on Neural Networks and Learning Systems and IEEE Transactions on Systems, Man, and Cybernetics: Systems."
+  "service": {
+    "patents": "Five invention patents filed, two granted.",
+    "reviewing": [
+      "IEEE Transactions on Neural Networks and Learning Systems",
+      "IEEE Transactions on Systems, Man, and Cybernetics: Systems"
+    ]
+  }
 }
