@@ -408,6 +408,10 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
         badge = picture_tag(f'assets/badges/{key}', label, str(round(badge_widths[key] * 0.90)), '27')
         return f'<a href="{esc(url)}">{badge}</a>' if url else badge
 
+    demo = data['demo']
+    caption = esc(demo['caption_zh'] if zh else demo['caption'])
+    video_url = 'https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/' + demo['video']
+    duration = str(demo['seconds']) + (' 秒' if zh else ' s')
     nav = [
         button('lang-en', 'English', 'README.md') if zh else button('lang-en-active', 'English'),
         button('lang-zh-active', '中文') if zh else button('lang-zh', '中文', 'README_zh.md'),
@@ -419,6 +423,9 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
         picture_tag(banner, alt, '100%'),
         f'<p align="center">{" ".join(nav)}</p>',
         *local['bio'],
+        f'<p align="center"><a href="{video_url}">'
+        f'<img src="{esc(demo["preview"])}" width="608" alt="{caption}"><br>\n'
+        f'{caption}</a> &nbsp;·&nbsp; {duration} &nbsp;·&nbsp; MP4</p>',
     ]
     papers = data['publications']
     out.append(f'## 代表性论文（{len(papers)} 篇）' if zh else '## Selected Publications')
@@ -428,26 +435,20 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
         title = '<strong>' + esc(item['title_zh'] if zh else item['title']) + '</strong>'
         if zh:
             title += f'<br><em>{esc(item["title"])}</em>'
-        # Keep each two-character link together on narrow screens.
-        links = [f'<a href="{esc(item["paper"])}">{"论&#8288;文" if zh else "Paper"}</a>']
-        if item.get('code'):
-            links.append(f'<a href="{esc(item["code"])}">{"代&#8288;码" if zh else "Code"}</a>')
+        link = f'<a href="{esc(item["paper"])}">{"论&#8288;文" if zh else "Paper"}</a>'
         venue = journal_name(item['venue'], data, zh)
         out.append(
             f'<p>{title}<br>\n'
             f'<sub>{authors}</sub><br>\n'
             f'<em>{venue}</em>{"，" if zh else ", "}{esc(item["year"])}'
-            f'&nbsp;·&nbsp;{"&nbsp;·&nbsp;".join(links)}</p>'
+            f'&nbsp;·&nbsp;{link}</p>'
         )
 
-    out.append('## 研究方向与开源项目' if zh else '## Research & Open Source')
-    repos = {repo.get('label', repo['name']): repo['url'] for repo in data['open_source']}
+    out.append('## 研究方向' if zh else '## Research')
     for topic in local['research']:
-        links = []
-        for name in topic['work'].split(' · '):
-            links.append(f'[{name}]({repos[name]})' if name in repos else name)
-        out.append(f"**{topic['title']}** &ensp; {topic['description']}<br>\n"
-                   f"<sub>{' · '.join(links)}</sub>")
+        out.append(f"**{topic['title']}** &ensp; {topic['description']}")
+    out.append('## 教育经历' if zh else '## Education')
+    out.append(local['education'])
 
     out.append('## 荣誉与奖励' if zh else '## Honors & Awards')
     out.append('\n'.join(f'- `{year_of(a)}` &ensp;{award_body(a)}' for a in local['awards']))
@@ -550,6 +551,8 @@ body{
 .stat .s{margin-top:2px; font-size:11.5px; color:var(--faint)}
 .lede p{margin:0 0 14px; font-size:16px; line-height:1.82; color:var(--muted)}
 .lede p:first-child{color:var(--ink)}
+.demo{margin:24px auto;max-width:608px;text-align:center;color:var(--muted);font-size:14px}
+.demo video{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:8px}
 section{margin-top:54px}
 h2{
   display:flex; align-items:center; gap:14px; margin:0 0 22px;
@@ -563,7 +566,6 @@ h2::after{content:""; flex:1; height:1px; background:var(--line)}
 }
 .card h3{margin:0 0 8px; font-size:15.5px; font-weight:650}
 .card p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.62}
-.card .wk{margin-top:12px; font-size:11px; font-family:ui-monospace,monospace; color:var(--faint); letter-spacing:-.01em}
 .pubs{display:flex; flex-direction:column; gap:12px}
 .pub{padding:16px 0;border-bottom:1px solid var(--line)}
 .pub-title{margin:0 0 5px; font-size:15.5px; font-weight:650; line-height:1.45}
@@ -575,10 +577,7 @@ h2::after{content:""; flex:1; height:1px; background:var(--line)}
 .tbl{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
 .tbl td{padding:13px 16px; border-top:1px solid var(--line); font-size:14px; vertical-align:top}
 .tbl tr:first-child td{border-top:0}
-.tbl td.key{width:146px; font-family:ui-monospace,monospace; font-weight:600; font-size:13px; white-space:nowrap}
 .tbl td.yr{width:80px; text-align:center; font-family:ui-monospace,monospace; color:var(--faint); font-size:13px}
-.tbl a{color:var(--ink); text-decoration:none}
-.tbl a:hover{color:var(--accent)}
 .service-list{margin:0; padding-left:20px; color:var(--muted); font-size:14.5px}
 .service-list li{margin-bottom:6px}
 .service-list b{color:var(--ink)}
@@ -673,10 +672,13 @@ def build_preview_section(data: dict, lang: str) -> str:
         f'<div class="s">{esc(h["sub"])}</div></div>'
         for h in highlights
     )
+    demo = data["demo"]
+    caption = esc(demo["caption_zh"] if is_zh else demo["caption"])
+    education = esc(zh["education"] if is_zh else data["education"])
     bio_html = "".join(f"<p>{esc(p)}</p>" for p in bio)
     cards_html = "".join(
         f'<div class="card"><h3>{esc(r["title"])}</h3><p>{esc(r["description"])}</p>'
-        f'<div class="wk">{esc(r.get("work", ""))}</div></div>'
+        '</div>'
         for r in research
     )
     pubs_html = []
@@ -686,10 +688,7 @@ def build_preview_section(data: dict, lang: str) -> str:
             esc(data["display_name"]), f"<b>{esc(data['display_name'])}</b>"
         )
         p_lbl = "论文" if is_zh else "Paper"
-        c_lbl = "代码" if is_zh else "Code"
-        links = f'<a href="{esc(item["paper"])}">{p_lbl} ↗</a>'
-        if item.get("code"):
-            links += f'<a href="{esc(item["code"])}">{c_lbl} ↗</a>'
+        links = f'<a href="{esc(item["paper"])}">{p_lbl}</a>'
         details = f", {esc(item['details'])}" if item.get("details") else ""
         heading = esc(item["title"])
         if is_zh:
@@ -701,11 +700,6 @@ def build_preview_section(data: dict, lang: str) -> str:
             f'<p class="pub-meta"><em>{venue}</em>{details}{links}</p></div>'
             f'</div>'
         )
-    os_rows = "".join(
-        f'<tr><td class="key"><a href="{esc(r["url"])}">{esc(r["name"])}</a></td>'
-        f'<td>{esc(zh["open_source"].get(r["name"], r["description"]) if is_zh else r["description"])}</td></tr>'
-        for r in data["open_source"]
-    )
     aw_rows = "".join(
         f'<tr><td class="yr">{esc(year_of(a))}</td><td>{esc(award_body(a))}</td></tr>'
         for a in awards
@@ -717,9 +711,12 @@ def build_preview_section(data: dict, lang: str) -> str:
     return (
         f'<div class="stats">{stats_html}</div>'
         f'<div class="lede">{bio_html}</div>'
+        f'<figure class="demo"><video controls muted playsinline preload="metadata" '
+        f'aria-label="{caption}" src="{esc(demo["video"])}"></video>'
+        f'<figcaption>{caption}</figcaption></figure>'
         f'<section><h2><b>01</b> {"研究方向" if is_zh else "Research Interests"}</h2><div class="cards">{cards_html}</div></section>'
         f'<section><h2><b>02</b> {"代表性论文（6 篇）" if is_zh else "Selected Publications"}</h2><div class="pubs">{"".join(pubs_html)}</div></section>'
-        f'<section><h2><b>03</b> {"开源项目" if is_zh else "Open Source"}</h2><table class="tbl">{os_rows}</table></section>'
+        f'<section><h2><b>03</b> {"教育经历" if is_zh else "Education"}</h2><p>{education}</p></section>'
         f'<section><h2><b>04</b> {"荣誉与奖励" if is_zh else "Honors & Awards"}</h2><table class="tbl">{aw_rows}</table></section>'
         f'<section><h2><b>05</b> {"学术服务" if is_zh else "Academic Service"}</h2>'
         f'<ul class="service-list"><li><b>{"发明专利" if is_zh else "Patents"}:</b> {esc(patents)}</li>'

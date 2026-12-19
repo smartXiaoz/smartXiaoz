@@ -39,19 +39,17 @@
     }
   ],
   "bio": [
-    "I’m an associate researcher at the University of Electronic Science and Technology of China (UESTC). I work on reinforcement learning for robot control and on adaptive filtering.",
-    "I earned my Ph.D. in mechanical engineering (robotics) at UESTC, advised by Prof. Bei Peng. From 2024 to 2025, I was a CSC-funded visiting Ph.D. student at Nanyang Technological University in Singapore, where I worked with Prof. Tee Hiang Cheng."
+    "I’m an associate researcher in Prof. Bei Peng’s group at the University of Electronic Science and Technology of China (UESTC). I also serve as secretary of the CAAI Technical Committee on Embodied Intelligence.",
+    "I’m responsible for perception and motion control on AIQ (爱湫), the humanoid robot our team developed."
   ],
   "research": [
     {
       "title": "Reinforcement learning",
-      "description": "In FlowCritic, we use flow matching to estimate the distribution of future returns. I also work on exploration with diffusion policies and multi-agent learning.",
-      "work": "FlowCritic · MAD3PG"
+      "description": "In FlowCritic, we use flow matching to estimate the distribution of future returns. I also work on exploration with diffusion policies and multi-agent learning."
     },
     {
       "title": "Adaptive filtering",
-      "description": "My earlier work dealt with outliers in sensor data and changes in measurement noise over time.",
-      "work": "GS-RAF · DAKF"
+      "description": "My earlier work dealt with outliers in sensor data and changes in measurement noise over time."
     }
   ],
   "publications": [
@@ -64,7 +62,6 @@
       "year": "2026",
       "details": "2026",
       "paper": "https://doi.org/10.1109/TPAMI.2026.3728663",
-      "code": "https://github.com/smartXiaoz/kalman_flowc",
       "title_zh": "FlowCritic：基于流匹配的强化学习价值估计"
     },
     {
@@ -76,7 +73,6 @@
       "year": "2025",
       "details": "2025",
       "paper": "https://doi.org/10.1109/TNNLS.2025.3553872",
-      "code": "https://github.com/smartXiaoz/GS-RAF",
       "title_zh": "在线图模型：应对自适应滤波中的非高斯噪声"
     },
     {
@@ -110,7 +106,6 @@
       "year": "2026",
       "details": "129:104026, 2026",
       "paper": "https://doi.org/10.1016/j.inffus.2025.104026",
-      "code": "https://github.com/smartXiaoz/MAD3PG",
       "title_zh": "MAD3PG：多智能体深度去噪扩散策略梯度优化框架"
     },
     {
@@ -122,34 +117,10 @@
       "year": "2024",
       "details": "213:111343, 2024",
       "paper": "https://doi.org/10.1016/j.ymssp.2024.111343",
-      "code": "https://github.com/smartXiaoz/DAKF",
       "title_zh": "基于量测噪声动态感知的卡尔曼滤波"
     }
   ],
   "preprints": [],
-  "open_source": [
-    {
-      "name": "kalman_flowc",
-      "url": "https://github.com/smartXiaoz/kalman_flowc",
-      "description": "Reference implementation of FlowCritic — value estimation with flow matching for reinforcement learning.",
-      "label": "FlowCritic"
-    },
-    {
-      "name": "MAD3PG",
-      "url": "https://github.com/smartXiaoz/MAD3PG",
-      "description": "Multi-agent deep denoising diffusion policy gradient framework (Information Fusion, 2026)."
-    },
-    {
-      "name": "GS-RAF",
-      "url": "https://github.com/smartXiaoz/GS-RAF",
-      "description": "Graph-based online models for adaptive filtering under non-Gaussian noise."
-    },
-    {
-      "name": "DAKF",
-      "url": "https://github.com/smartXiaoz/DAKF",
-      "description": "Kalman filtering based on dynamic perception of measurement noise."
-    }
-  ],
   "awards": [
     "Young Scientists Talent Cultivation Project — Doctoral Program, China Association for Science and Technology, 2025",
     "National Graduate Scholarship, 2025",
@@ -194,27 +165,19 @@
       }
     ],
     "bio": [
-      "我是钟山，现任电子科技大学副研究员，主要研究机器人强化学习和自适应滤波。",
-      "我在电子科技大学获得机械工程博士学位，师从彭倍教授，研究方向为机器人学。2024 至 2025 年，受国家留学基金委资助，赴新加坡南洋理工大学联合培养，合作导师为 Tee Hiang Cheng 教授。"
+      "我是钟山，电子科技大学彭倍教授团队的副研究员，兼任中国人工智能学会（CAAI）具身智能专委会秘书。",
+      "目前，我负责团队自研人形机器人“爱湫”（AIQ）的感知与运动控制。"
     ],
     "research": [
       {
         "title": "强化学习",
-        "description": "在 FlowCritic 中，我们用流匹配估计未来回报的分布。我也研究扩散策略如何探索，以及多个智能体如何共同学习。",
-        "work": "FlowCritic · MAD3PG"
+        "description": "在 FlowCritic 中，我们用流匹配估计未来回报的分布。我也研究扩散策略如何探索，以及多个智能体如何共同学习。"
       },
       {
         "title": "自适应滤波",
-        "description": "我早期主要研究如何减小异常值对滤波结果的影响，以及如何根据量测噪声的变化调整滤波器。",
-        "work": "GS-RAF · DAKF"
+        "description": "我早期主要研究如何减小异常值对滤波结果的影响，以及如何根据量测噪声的变化调整滤波器。"
       }
     ],
-    "open_source": {
-      "kalman_flowc": "FlowCritic 官方参考实现——面向强化学习的流匹配价值估计。",
-      "MAD3PG": "多智能体深度去噪扩散策略梯度框架（Information Fusion, 2026）。",
-      "GS-RAF": "面向非高斯噪声自适应滤波的在线图模型。",
-      "DAKF": "基于量测噪声动态感知的卡尔曼滤波算法。"
-    },
     "awards": [
       "中国科协青年科技人才培育工程博士生专项计划，2025",
       "研究生国家奖学金，2025",
@@ -225,6 +188,15 @@
     "service": {
       "patents": "共申请发明专利 5 项，已授权 2 项。",
       "reviewing_prefix": "担任以下期刊审稿人："
-    }
+    },
+    "education": "我在电子科技大学获得机械工程博士学位，师从彭倍教授，研究方向为机器人学。2024 至 2025 年，受国家留学基金委资助，赴新加坡南洋理工大学联合培养，合作导师为 Tee Hiang Cheng 教授。"
+  },
+  "education": "I earned my Ph.D. in mechanical engineering (robotics) at UESTC under the supervision of Prof. Bei Peng. From 2024 to 2025, I was a CSC-funded visiting Ph.D. student at Nanyang Technological University in Singapore, where I worked with Prof. Tee Hiang Cheng.",
+  "demo": {
+    "video": "assets/aiq-running.mp4",
+    "preview": "assets/aiq-running.webp",
+    "caption": "AIQ outdoor run",
+    "caption_zh": "爱湫户外跑步测试",
+    "seconds": 12
   }
 }
