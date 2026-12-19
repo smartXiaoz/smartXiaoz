@@ -11,7 +11,7 @@
 <p align="center"><a href="https://cdn.jsdelivr.net/gh/smartXiaoz/smartXiaoz@18469957de3d010bd6ea565043a14b9a28d78913/assets/aiq-running.mp4"><img src="assets/aiq-running.webp" width="608" alt="爱湫户外跑步测试"><br>
 爱湫户外跑步测试</a> &nbsp;·&nbsp; 12 秒 &nbsp;·&nbsp; <a href="https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/assets/aiq-running.mp4">MP4</a></p>
 
-## 代表性论文（6 篇）
+## 部分论文
 
 <p><strong>FlowCritic：基于流匹配的强化学习价值估计</strong><br><em>FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning</em><br>
 <sub><strong>Shan Zhong</strong>, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng</sub><br>

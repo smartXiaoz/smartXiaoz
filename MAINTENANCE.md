@@ -37,14 +37,14 @@ Pillow 只用于把头像裁成圆形并嵌入横幅。没装 Pillow 时脚本�
 | `banner.eyebrow` | 横幅顶部小字，建议保持简短（如 `Associate Researcher · UESTC`） |
 | `bio` | 字符串数组，每段一个元素 |
 | `research` | 研究方向卡片：`title`、`description` |
-| `publications` | 中英文共用一份代表作列表，按数组顺序展示。中文页同时展示译名和原题。 |
+| `publications` | 中英文共用一份论文列表，按数组顺序展示。中文页同时展示译名和原题。 |
 | `demo` | 演示视频、动态预览、双语说明与时长。更新时将 MP4 和动态 WebP 一起放入 `assets/`，提交后把 `playback` 中的版本号改为包含新视频的提交哈希。 |
 | `awards` | 奖项字符串数组，末尾年份会自动提取到左侧年份列 |
 | `service` | `patents`（专利说明）与 `reviewing`（审稿期刊数组） |
 
-## 更新代表作
+## 更新部分论文
 
-在 `publications` 中替换相应条目。当前保留六篇，顺序为 TPAMI、TNNLS、TSMC、TIE、IF 和 MSSP。`venue` 填期刊全称，`short_venue` 只填简称，并同步更新两种语言的 `highlights` 概览。
+在 `publications` 中替换相应条目。当前顺序为 TPAMI、TNNLS、TSMC、TIE、IF 和 MSSP。`venue` 填期刊全称，`short_venue` 只填简称，并同步更新两种语言的 `highlights` 概览。
 
 ```json
 {

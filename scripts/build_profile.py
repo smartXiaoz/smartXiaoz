@@ -428,7 +428,7 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
         f'{caption}</a> &nbsp;·&nbsp; {duration} &nbsp;·&nbsp; <a href="{video_url}">MP4</a></p>' ,
     ]
     papers = data['publications']
-    out.append(f'## 代表性论文（{len(papers)} 篇）' if zh else '## Selected Publications')
+    out.append('## 部分论文' if zh else '## Selected Publications')
     for item in papers:
         author = esc(data['display_name'])
         authors = esc(item['authors']).replace(author, f'<strong>{author}</strong>')
@@ -715,7 +715,7 @@ def build_preview_section(data: dict, lang: str) -> str:
         f'aria-label="{caption}" src="{esc(demo["video"])}"></video>'
         f'<figcaption>{caption}</figcaption></figure>'
         f'<section><h2><b>01</b> {"研究方向" if is_zh else "Research Interests"}</h2><div class="cards">{cards_html}</div></section>'
-        f'<section><h2><b>02</b> {"代表性论文（6 篇）" if is_zh else "Selected Publications"}</h2><div class="pubs">{"".join(pubs_html)}</div></section>'
+        f'<section><h2><b>02</b> {"部分论文" if is_zh else "Selected Publications"}</h2><div class="pubs">{"".join(pubs_html)}</div></section>'
         f'<section><h2><b>03</b> {"教育经历" if is_zh else "Education"}</h2><p>{education}</p></section>'
         f'<section><h2><b>04</b> {"荣誉与奖励" if is_zh else "Honors & Awards"}</h2><table class="tbl">{aw_rows}</table></section>'
         f'<section><h2><b>05</b> {"学术服务" if is_zh else "Academic Service"}</h2>'
