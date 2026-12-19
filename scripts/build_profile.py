@@ -6,7 +6,8 @@
     python3 scripts/build_profile.py
 
 Outputs:
-    README.md                        GitHub profile page (English)
+    README.md                        Default GitHub profile (Chinese)
+    README_en.md                     English profile
     README_zh.md                     GitHub profile page (Chinese)
     preview.html                     Interactive bilingual local preview
     assets/banner-{light,dark}.svg           English hero banner
@@ -166,8 +167,9 @@ def estimate_text_width(text: str, font_size: float, letter_spacing: float = 0.0
     return width
 
 
-def picture_tag(base: str, alt: str, width: str | None = None, height: str | None = None) -> str:
-    attrs = []
+def picture_tag(base: str, alt: str, width: str | None = None, height: str | None = None,
+                *, inline: bool = False) -> str:
+    attrs = ['align="absmiddle"'] if inline else []
     if width:
         attrs.append(f'width="{width}"')
     if height:
@@ -365,7 +367,7 @@ def pill_svg(
 
 
 VENUE_TONES = {"tpami": "accent", "tnnls": "accent2", "tsmc": "accent2", "tie": "accent2"}
-VENUE_WIDTH, VENUE_HEIGHT = 98, 26
+VENUE_WIDTH, VENUE_HEIGHT = 84, 24
 
 
 def venue_key(item: dict) -> str:
@@ -429,8 +431,8 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
     video_url = 'https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/' + demo['video']
     duration = str(demo['seconds']) + (' 秒' if zh else ' s')
     nav = [
-        button('lang-en', 'English', 'README.md') if zh else button('lang-en-active', 'English'),
-        button('lang-zh-active', '中文') if zh else button('lang-zh', '中文', 'README_zh.md'),
+        button('lang-en', 'English', 'README_en.md') if zh else button('lang-en-active', 'English'),
+        button('lang-zh-active', '中文') if zh else button('lang-zh', '中文', 'README.md'),
         button('btn-email', 'Email', 'mailto:' + data['email']),
         button('btn-orcid', 'ORCID', 'https://orcid.org/' + data['orcid']),
     ]
@@ -454,11 +456,11 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
         link = f'<a href="{esc(item["paper"])}">{"论&#8288;文" if zh else "Paper"}</a>'
         venue = esc(item['venue'])
         badge = picture_tag(f'assets/badges/{venue_key(item)}', item['short_venue'],
-                            str(VENUE_WIDTH), str(VENUE_HEIGHT))
+                            str(VENUE_WIDTH), str(VENUE_HEIGHT), inline=True)
         out.append(
-            f'<p>{badge}<br>\n{title}<br>\n'
+            f'<p>{title}<br>\n'
             f'<sub>{authors}</sub><br>\n'
-            f'<em>{venue}</em>{"，" if zh else ", "}{esc(item["year"])}'
+            f'{badge}&nbsp; <em>{venue}</em>{"，" if zh else ", "}{esc(item["year"])}'
             f'&nbsp;·&nbsp;{link}</p>'
         )
 
@@ -479,7 +481,7 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
 
 
 PREVIEW_TEMPLATE = Template('''<!doctype html>
-<html lang="en" data-lang="en">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -546,10 +548,10 @@ body{
 .banner-img{width:100%; border-radius:16px; display:block; box-shadow:var(--shadow)}
 .banner-dark{display:none}
 :root[data-theme="dark"] .banner-light{display:none}
-:root[data-theme="dark"] .banner-dark{display:block}
+:root[data-theme="dark"] .banner-img.banner-dark{display:block}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) .banner-light{display:none}
-  :root:not([data-theme="light"]) .banner-dark{display:block}
+  :root:not([data-theme="light"]) .banner-img.banner-dark{display:block}
 }
 .links{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:22px 0}
 .links a{
@@ -586,7 +588,8 @@ h2::after{content:""; flex:1; height:1px; background:var(--line)}
 .card p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.62}
 .pubs{display:flex; flex-direction:column; gap:12px}
 .pub{padding:16px 0;border-bottom:1px solid var(--line)}
-.venue{vertical-align:top;margin-bottom:7px}
+.venue{vertical-align:middle;width:84px;height:auto;margin-right:7px}
+:root[data-theme="dark"] .venue.banner-dark{display:inline}
 .pub-title{margin:0 0 5px; font-size:15.5px; font-weight:650; line-height:1.45}
 .pub-authors{margin:0 0 5px; font-size:13px; color:var(--faint)}
 .pub-authors b{color:var(--muted)}
@@ -620,8 +623,8 @@ html[data-lang="zh"] span[data-i18n="en"], html[data-lang="zh"] a[data-i18n="en"
     <div class="topbar-brand">smartXiaoz · Profile Preview</div>
     <div class="controls">
       <div class="seg" role="group" aria-label="Language">
-        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button id="btn-zh" onclick="setLang('zh')">中文</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
       </div>
       <div class="seg" role="group" aria-label="Theme">
         <button id="btn-light" onclick="setTheme('light')">Light</button>
@@ -716,11 +719,12 @@ def build_preview_section(data: dict, lang: str) -> str:
             heading = f'{esc(item["title_zh"])}<br><small>{heading}</small>'
         pubs_html.append(
             f'<div class="pub">'
-            f'<img class="venue banner-light" src="assets/badges/{key}-light.svg" alt="{label}">'
-            f'<img class="venue banner-dark" src="assets/badges/{key}-dark.svg" alt="{label}">'
             f'<div><p class="pub-title">{heading}</p>'
             f'<p class="pub-authors">{authors}</p>'
-            f'<p class="pub-meta"><em>{venue}</em>{details}{links}</p></div>'
+            '<p class="pub-meta">'
+            f'<img class="venue banner-light" src="assets/badges/{key}-light.svg" alt="{label}">'
+            f'<img class="venue banner-dark" src="assets/badges/{key}-dark.svg" alt="{label}">'
+            f'<em>{venue}</em>{details}{links}</p></div>'
             f'</div>'
         )
     aw_rows = "".join(
@@ -780,16 +784,17 @@ def main() -> None:
 
     badge_widths = write_badges(data)
 
-    (ROOT / "README.md").write_text(
+    # Keep the original Chinese URL working for existing profile links.
+    chinese = build_readme(data, "zh", badge_widths)
+    for filename in ("README.md", "README_zh.md"):
+        (ROOT / filename).write_text(chinese, encoding="utf-8", newline="\n")
+    (ROOT / "README_en.md").write_text(
         build_readme(data, "en", badge_widths), encoding="utf-8", newline="\n"
-    )
-    (ROOT / "README_zh.md").write_text(
-        build_readme(data, "zh", badge_widths), encoding="utf-8", newline="\n"
     )
     (ROOT / "preview.html").write_text(
         build_preview(data), encoding="utf-8", newline="\n"
     )
-    print("Generated README.md, README_zh.md, preview.html, banners, highlights, and badges.")
+    print("Generated README.md, README_en.md, README_zh.md, preview.html, banners, highlights, and badges.")
 
 
 if __name__ == "__main__":
