@@ -22,19 +22,41 @@
       "Robust Estimation"
     ]
   },
+  "highlights": [
+    {
+      "label": "Position",
+      "value": "Associate Researcher",
+      "sub": "UESTC · Ph.D. in Robotics"
+    },
+    {
+      "label": "Visiting",
+      "value": "NTU Singapore",
+      "sub": "CSC Visiting Ph.D. · 2024–2025"
+    },
+    {
+      "label": "Selected Works",
+      "value": "6 Papers",
+      "sub": "TPAMI · TIE · TNNLS · TSMC · IF · MSSP"
+    },
+    {
+      "label": "Patents",
+      "value": "5 Filed / 2 Granted",
+      "sub": "Invention Patents"
+    }
+  ],
   "bio": [
     "I am an Associate Researcher at the University of Electronic Science and Technology of China (UESTC). I received my Ph.D. in Mechanical Engineering (Robotics) from UESTC under the supervision of Prof. Bei Peng. From 2024 to 2025, I was a CSC-sponsored visiting Ph.D. researcher at Nanyang Technological University, working with Prof. Tee Hiang Cheng.",
     "My research interests include embodied intelligence, reinforcement learning, generative models, and signal processing. My current work focuses on diffusion- and flow-based reinforcement learning, multimodal policy and value representations, entropy estimation for exploration, and robust estimation under non-Gaussian noise."
   ],
   "research": [
     {
-      "title": "Diffusion & Flow-based Reinforcement Learning",
+      "title": "Diffusion & Flow-based RL",
       "description": "Generative critics and policies trained by diffusion and flow matching, with entropy estimation driving exploration.",
       "work": "FlowCritic · Information Potential · MAD3PG"
     },
     {
-      "title": "Robust Estimation under Non-Gaussian Noise",
-      "description": "Entropy- and correntropy-based filtering that stays stable under heavy-tailed noise and outliers.",
+      "title": "Robust Estimation",
+      "description": "Entropy- and correntropy-based filtering that stays stable under heavy-tailed non-Gaussian noise and outliers.",
       "work": "GS-RAF · MMEE · DAKF"
     },
     {
@@ -48,6 +70,9 @@
       "title": "FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning",
       "authors": "Shan Zhong, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng",
       "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "short_venue": "IEEE TPAMI",
+      "badge_id": "tpami",
+      "year": "2026",
       "details": "2026",
       "paper": "https://doi.org/10.1109/TPAMI.2026.3728663",
       "code": "https://github.com/smartXiaoz/kalman_flowc"
@@ -56,21 +81,19 @@
       "title": "Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning",
       "authors": "Shan Zhong, et al.",
       "venue": "IEEE Transactions on Industrial Electronics",
+      "short_venue": "IEEE TIE",
+      "badge_id": "tie",
+      "year": "2026",
       "details": "2026",
       "paper": "https://doi.org/10.1109/TIE.2026.3699885"
-    },
-    {
-      "title": "MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization",
-      "authors": "Shan Zhong, Gang Wang, Jingkui Zhang, et al.",
-      "venue": "Information Fusion",
-      "details": "129:104026, 2026",
-      "paper": "https://doi.org/10.1016/j.inffus.2025.104026",
-      "code": "https://github.com/smartXiaoz/MAD3PG"
     },
     {
       "title": "Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering",
       "authors": "Shan Zhong, Gang Wang, Kah Chan Teh, Jiacheng He, Tee Hiang Cheng, Bei Peng",
       "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "short_venue": "IEEE TNNLS",
+      "badge_id": "tnnls",
+      "year": "2025",
       "details": "2025",
       "paper": "https://doi.org/10.1109/TNNLS.2025.3553872",
       "code": "https://github.com/smartXiaoz/GS-RAF"
@@ -79,31 +102,33 @@
       "title": "Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm",
       "authors": "Shan Zhong, Bei Peng, Ziyi Wang, et al.",
       "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+      "short_venue": "IEEE TSMC",
+      "badge_id": "tsmc",
+      "year": "2025",
       "details": "55(6):4076–4090, 2025",
       "paper": "https://doi.org/10.1109/TSMC.2025.3547378"
+    },
+    {
+      "title": "MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization",
+      "authors": "Shan Zhong, Gang Wang, Jingkui Zhang, et al.",
+      "venue": "Information Fusion",
+      "short_venue": "Info. Fusion",
+      "badge_id": "inffus",
+      "year": "2026",
+      "details": "129:104026, 2026",
+      "paper": "https://doi.org/10.1016/j.inffus.2025.104026",
+      "code": "https://github.com/smartXiaoz/MAD3PG"
     },
     {
       "title": "Kalman Filtering Based on Dynamic Perception of Measurement Noise",
       "authors": "Shan Zhong, Bei Peng, Jiacheng He, et al.",
       "venue": "Mechanical Systems and Signal Processing",
+      "short_venue": "MSSP",
+      "badge_id": "mssp",
+      "year": "2024",
       "details": "213:111343, 2024",
       "paper": "https://doi.org/10.1016/j.ymssp.2024.111343",
       "code": "https://github.com/smartXiaoz/DAKF"
-    },
-    {
-      "title": "Robust Adaptive Filtering Based on M-estimation-based Minimum Error Entropy Criterion",
-      "authors": "Shan Zhong, Ziyi Wang, Gang Wang, et al.",
-      "venue": "Information Sciences",
-      "details": "658:120026, 2024",
-      "paper": "https://doi.org/10.1016/j.ins.2023.120026",
-      "code": "https://github.com/smartXiaoz/MMEE"
-    },
-    {
-      "title": "A Pseudolinear Maximum Correntropy Kalman Filter Framework for Bearings-Only Target Tracking",
-      "authors": "Shan Zhong, Bei Peng, Li Ouyang, et al.",
-      "venue": "IEEE Sensors Journal",
-      "details": "23(17):19524–19538, 2023",
-      "paper": "https://doi.org/10.1109/JSEN.2023.3283863"
     }
   ],
   "preprints": [],
@@ -147,5 +172,80 @@
       "IEEE Transactions on Neural Networks and Learning Systems",
       "IEEE Transactions on Systems, Man, and Cybernetics: Systems"
     ]
+  },
+  "zh": {
+    "title": "副研究员",
+    "institution_name": "电子科技大学",
+    "tagline": "具身智能 · 强化学习 · 生成式模型",
+    "banner": {
+      "eyebrow": "电子科技大学 · 副研究员",
+      "tags": [
+        "扩散与流强化学习",
+        "多模态策略",
+        "熵估计",
+        "鲁棒估计"
+      ]
+    },
+    "highlights": [
+      {
+        "label": "当前职位",
+        "value": "副研究员",
+        "sub": "电子科技大学 · 机器人学博士"
+      },
+      {
+        "label": "访学经历",
+        "value": "南洋理工大学",
+        "sub": "CSC 公派访学 · 2024–2025"
+      },
+      {
+        "label": "代表作",
+        "value": "6 篇论文",
+        "sub": "TPAMI · TIE · TNNLS · TSMC · IF · MSSP"
+      },
+      {
+        "label": "发明专利",
+        "value": "5 项申请 / 2 项授权",
+        "sub": "国家发明专利"
+      }
+    ],
+    "bio": [
+      "我现任电子科技大学副研究员，博士毕业于电子科技大学机械工程（机器人学）专业，师从彭倍教授。2024 至 2025 年间，获国家留学基金委（CSC）资助赴新加坡南洋理工大学访问学习，合作导师为 Tee Hiang Cheng 教授。",
+      "研究方向涵盖具身智能、强化学习、生成式模型与信号处理。当前重点关注基于扩散与流匹配的强化学习、多模态策略与价值表征、面向探索的熵估计，以及非高斯噪声下的鲁棒估计。"
+    ],
+    "research": [
+      {
+        "title": "扩散与流强化学习",
+        "description": "基于扩散与流匹配的生成式 Critic 与策略建模，结合熵估计驱动高效探索。",
+        "work": "FlowCritic · Information Potential · MAD3PG"
+      },
+      {
+        "title": "非高斯鲁棒估计",
+        "description": "基于熵与相关熵的自适应滤波理论，在重尾噪声与离群值扰动下保持稳定。",
+        "work": "GS-RAF · MMEE · DAKF"
+      },
+      {
+        "title": "具身智能",
+        "description": "面向物理系统交互学习的智能体，将生成式建模与闭环控制深度耦合。",
+        "work": "MAD3PG"
+      }
+    ],
+    "open_source": {
+      "kalman_flowc": "FlowCritic 官方参考实现——面向强化学习的流匹配价值估计。",
+      "MAD3PG": "多智能体深度去噪扩散策略梯度框架（Information Fusion, 2026）。",
+      "GS-RAF": "面向非高斯噪声自适应滤波的在线图模型。",
+      "DAKF": "基于量测噪声动态感知的卡尔曼滤波算法。",
+      "MMEE": "基于 M 估计最小误差熵准则的鲁棒自适应滤波。"
+    },
+    "awards": [
+      "中国科协青年科技人才培育工程博士生专项计划，2025",
+      "研究生国家奖学金，2025",
+      "腾讯开悟 AI 智能体挑战赛一等奖，2025",
+      "国家留学基金委（CSC）公派奖学金，2024",
+      "空水对抗智能体挑战赛全国高校第一名，2024"
+    ],
+    "service": {
+      "patents": "共申请发明专利 5 项，已授权 2 项。",
+      "reviewing_prefix": "担任以下期刊审稿人："
+    }
   }
 }

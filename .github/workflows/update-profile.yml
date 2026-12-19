@@ -29,7 +29,7 @@ jobs:
 
       - name: Commit generated files
         run: |
-          git add README.md preview.html assets/banner-light.svg assets/banner-dark.svg assets/avatar-round.png
+          git add README.md README_zh.md preview.html assets/
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0

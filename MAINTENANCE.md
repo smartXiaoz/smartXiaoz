@@ -1,13 +1,13 @@
 # 主页更新说明
 
-主页采用「单一数据源」方案，所有内容都来自根目录的 `profile.json`。不要直接修改 `README.md`、`preview.html` 和 `assets/banner-*.svg`，它们由脚本生成，下一次构建会覆盖。
+主页采用「单一数据源」方案，所有内容都来自根目录的 `profile.json`。不要直接修改 `README.md`、`README_zh.md`、`preview.html`、`assets/banner-*.svg`、`assets/highlights-*.svg` 和 `assets/badges/*.svg`，它们由脚本自动生成，下一次构建会覆盖。
 
 ## 最简单的更新方式（网页上改）
 
 1. 在 GitHub 打开 `smartXiaoz/smartXiaoz` 仓库中的 `profile.json`。
-2. 点击编辑按钮，修改个人信息、论文或奖励。
+2. 点击编辑按钮，修改个人信息、论文或奖励（英文在顶层，中文在 `zh` 字段下）。
 3. 提交修改。
-4. GitHub Actions 会自动重建 `README.md`、`preview.html` 和横幅图片并提交。
+4. GitHub Actions 会自动重建 `README.md`（英文）、`README_zh.md`（中文）、`preview.html` 和所有 SVG 视觉素材并提交。
 
 ## 在本地更新
 
