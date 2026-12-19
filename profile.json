@@ -30,7 +30,7 @@
     {
       "label": "Selected Works",
       "value": "6 Papers",
-      "sub": "TPAMI · TIE · TNNLS · TSMC · IF · MSSP"
+      "sub": "TPAMI · TNNLS · TSMC · TIE · IF · MSSP"
     },
     {
       "label": "Patents",
@@ -39,24 +39,19 @@
     }
   ],
   "bio": [
-    "I’m an associate researcher at the University of Electronic Science and Technology of China (UESTC). I use diffusion models and flow matching to learn control policies and estimate the distribution of future returns. I also study how to extract reliable signals from noisy sensor measurements.",
-    "I earned my Ph.D. in Mechanical Engineering (Robotics) at UESTC with Prof. Bei Peng. From 2024 to 2025, I was a CSC-funded visiting Ph.D. student at Nanyang Technological University, Singapore, with Prof. Tee Hiang Cheng."
+    "I’m an associate researcher at the University of Electronic Science and Technology of China (UESTC). I work on reinforcement learning for robot control and on adaptive filtering.",
+    "I earned my Ph.D. in mechanical engineering (robotics) at UESTC, advised by Prof. Bei Peng. From 2024 to 2025, I was a CSC-funded visiting Ph.D. student at Nanyang Technological University in Singapore, where I worked with Prof. Tee Hiang Cheng."
   ],
   "research": [
     {
-      "title": "Diffusion and Flow Matching",
-      "description": "I use generative models to represent policies and return distributions, and entropy estimates to guide exploration.",
-      "work": "FlowCritic · Information Potential · MAD3PG"
+      "title": "Reinforcement learning",
+      "description": "In FlowCritic, we use flow matching to estimate the distribution of future returns. I also work on exploration with diffusion policies and multi-agent learning.",
+      "work": "FlowCritic · MAD3PG"
     },
     {
-      "title": "Robust Estimation",
-      "description": "I study adaptive filters that use error entropy and correntropy to limit the effects of heavy-tailed noise and outliers.",
+      "title": "Adaptive filtering",
+      "description": "My earlier work dealt with outliers in sensor data and changes in measurement noise over time.",
       "work": "GS-RAF · DAKF"
-    },
-    {
-      "title": "Embodied Intelligence",
-      "description": "I study how agents learn closed-loop control policies through interaction with their environment.",
-      "work": "MAD3PG"
     }
   ],
   "publications": [
@@ -64,7 +59,7 @@
       "title": "FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning",
       "authors": "Shan Zhong, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng",
       "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
-      "short_venue": "IEEE TPAMI",
+      "short_venue": "TPAMI",
       "badge_id": "tpami",
       "year": "2026",
       "details": "2026",
@@ -73,21 +68,10 @@
       "title_zh": "FlowCritic：基于流匹配的强化学习价值估计"
     },
     {
-      "title": "Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning",
-      "authors": "Shan Zhong, Xiangyu Wang, Xiaoyang Wang, et al.",
-      "venue": "IEEE Transactions on Industrial Electronics",
-      "short_venue": "IEEE TIE",
-      "badge_id": "tie",
-      "year": "2026",
-      "details": "2026",
-      "paper": "https://doi.org/10.1109/TIE.2026.3699885",
-      "title_zh": "信息势：一种引导扩散强化学习的新框架"
-    },
-    {
       "title": "Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering",
       "authors": "Shan Zhong, Gang Wang, Kah Chan Teh, Jiacheng He, Tee Hiang Cheng, Bei Peng",
       "venue": "IEEE Transactions on Neural Networks and Learning Systems",
-      "short_venue": "IEEE TNNLS",
+      "short_venue": "TNNLS",
       "badge_id": "tnnls",
       "year": "2025",
       "details": "2025",
@@ -99,7 +83,7 @@
       "title": "Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm",
       "authors": "Shan Zhong, Bei Peng, Ziyi Wang, et al.",
       "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
-      "short_venue": "IEEE TSMC",
+      "short_venue": "TSMC",
       "badge_id": "tsmc",
       "year": "2025",
       "details": "55(6):4076–4090, 2025",
@@ -107,10 +91,21 @@
       "title_zh": "可感知异常值的递归瞬时最小误差熵算法"
     },
     {
+      "title": "Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning",
+      "authors": "Shan Zhong, Xiangyu Wang, Xiaoyang Wang, et al.",
+      "venue": "IEEE Transactions on Industrial Electronics",
+      "short_venue": "TIE",
+      "badge_id": "tie",
+      "year": "2026",
+      "details": "2026",
+      "paper": "https://doi.org/10.1109/TIE.2026.3699885",
+      "title_zh": "信息势：一种引导扩散强化学习的新框架"
+    },
+    {
       "title": "MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization",
       "authors": "Shan Zhong, Gang Wang, Jingkui Zhang, et al.",
       "venue": "Information Fusion",
-      "short_venue": "Information Fusion",
+      "short_venue": "IF",
       "badge_id": "inffus",
       "year": "2026",
       "details": "129:104026, 2026",
@@ -190,7 +185,7 @@
       {
         "label": "代表作",
         "value": "6 篇论文",
-        "sub": "TPAMI · TIE · TNNLS · TSMC · IF · MSSP"
+        "sub": "TPAMI · TNNLS · TSMC · TIE · IF · MSSP"
       },
       {
         "label": "发明专利",
@@ -199,24 +194,19 @@
       }
     ],
     "bio": [
-      "我现任电子科技大学副研究员，研究具身智能与信号处理。我用扩散模型和流匹配学习控制策略、估计未来回报的分布，也研究如何在非高斯噪声和异常值干扰下提取可靠的传感器信号。",
-      "我在电子科技大学获得机械工程（机器人方向）博士学位，师从彭倍教授。2024 至 2025 年获国家留学基金委（CSC）资助，赴新加坡南洋理工大学联合培养，合作导师为 Tee Hiang Cheng 教授。"
+      "我是钟山，现任电子科技大学副研究员，主要研究机器人强化学习和自适应滤波。",
+      "我在电子科技大学获得机械工程博士学位，师从彭倍教授，研究方向为机器人学。2024 至 2025 年，受国家留学基金委资助，赴新加坡南洋理工大学联合培养，合作导师为 Tee Hiang Cheng 教授。"
     ],
     "research": [
       {
-        "title": "扩散模型与流匹配",
-        "description": "用扩散模型和流匹配表示策略与价值分布，并通过熵估计引导智能体探索。",
-        "work": "FlowCritic · Information Potential · MAD3PG"
+        "title": "强化学习",
+        "description": "在 FlowCritic 中，我们用流匹配估计未来回报的分布。我也研究扩散策略如何探索，以及多个智能体如何共同学习。",
+        "work": "FlowCritic · MAD3PG"
       },
       {
-        "title": "鲁棒估计",
-        "description": "利用误差熵和相关熵降低重尾噪声与异常值对自适应滤波的影响。",
+        "title": "自适应滤波",
+        "description": "我早期主要研究如何减小异常值对滤波结果的影响，以及如何根据量测噪声的变化调整滤波器。",
         "work": "GS-RAF · DAKF"
-      },
-      {
-        "title": "具身智能",
-        "description": "我研究智能体如何通过与物理环境交互来学习闭环控制策略。",
-        "work": "MAD3PG"
       }
     ],
     "open_source": {

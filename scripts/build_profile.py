@@ -13,7 +13,7 @@ Outputs:
     assets/banner-zh-{light,dark}.svg        Chinese hero banner
     assets/highlights-{light,dark}.svg       English snapshot strip
     assets/highlights-zh-{light,dark}.svg    Chinese snapshot strip
-    assets/badges/*.svg                      Action, language, and venue pills
+    assets/badges/*.svg                      Contact and language buttons
     assets/avatar-round.png                  Circular portrait for preview.html
 
 The banner embeds a cropped portrait when Pillow is installed; otherwise it
@@ -104,16 +104,6 @@ PALETTES = {
         "active_border": "#0F766E",
         "active_fg": "#FFFFFF",
     },
-}
-
-# Restrained academic color tiering for venue pills
-VENUE_TONES = {
-    "tpami": "accent",
-    "tie": "accent2",
-    "tnnls": "accent2",
-    "tsmc": "accent2",
-    "inffus": "slate",
-    "mssp": "slate",
 }
 
 SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif"
@@ -374,7 +364,7 @@ def pill_svg(
     return svg, w
 
 
-def write_badges(data: dict) -> dict[str, int]:
+def write_badges() -> dict[str, int]:
     BADGES.mkdir(parents=True, exist_ok=True)
     widths: dict[str, int] = {}
 
@@ -393,29 +383,20 @@ def write_badges(data: dict) -> dict[str, int]:
             (BADGES / f"{bid}-{theme}.svg").write_text(svg, encoding="utf-8", newline="\n")
             widths[bid] = w
 
-    for pub in data["publications"]:
-        bid = pub["badge_id"]
-        label = pub["short_venue"]
-        tone = VENUE_TONES.get(bid, "slate")
-        for theme in ("light", "dark"):
-            svg, w = pill_svg(
-                label,
-                theme,
-                tone=tone,
-                height=26,
-                font_size=11.0,
-                fixed_width=122,
-                font_family=SANS,
-            )
-            (BADGES / f"venue-{bid}-{theme}.svg").write_text(svg, encoding="utf-8", newline="\n")
-            widths[f"venue-{bid}"] = w
-
     return widths
 
 
 # --------------------------------------------------------------------------
 # READMEs (English + Chinese)
 # --------------------------------------------------------------------------
+
+def journal_name(venue: str, data: dict, zh: bool) -> str:
+    short = next((p['short_venue'] for p in data['publications'] if p['venue'] == venue), None)
+    if not short:
+        return esc(venue)
+    suffix = f'（{short}）' if zh else f' ({short})'
+    return esc(venue + suffix)
+
 
 def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
     zh = lang == 'zh'
@@ -442,22 +423,21 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
     papers = data['publications']
     out.append(f'## 代表性论文（{len(papers)} 篇）' if zh else '## Selected Publications')
     for item in papers:
-        label = 'venue-' + item['badge_id']
-        badge = picture_tag(f'assets/badges/{label}', item['short_venue'], str(badge_widths[label]), '26')
         author = esc(data['display_name'])
         authors = esc(item['authors']).replace(author, f'<strong>{author}</strong>')
         title = '<strong>' + esc(item['title_zh'] if zh else item['title']) + '</strong>'
         if zh:
             title += f'<br><em>{esc(item["title"])}</em>'
-        links = [f'<a href="{esc(item["paper"])}">{"论文" if zh else "Paper"}</a>']
+        # Keep each two-character link together on narrow screens.
+        links = [f'<a href="{esc(item["paper"])}">{"论&#8288;文" if zh else "Paper"}</a>']
         if item.get('code'):
-            links.append(f'<a href="{esc(item["code"])}">{"代码" if zh else "Code"}</a>')
-        citation = esc(item['venue'] + ', ' + item['details'])
+            links.append(f'<a href="{esc(item["code"])}">{"代&#8288;码" if zh else "Code"}</a>')
+        venue = journal_name(item['venue'], data, zh)
         out.append(
-            f'<p>{badge} &nbsp;<sup><span title="{citation}">{esc(item["year"])}</span>'
-            f' &nbsp;·&nbsp; {" &nbsp;·&nbsp; ".join(links)}</sup><br>\n'
-            f'{title}<br>\n'
-            f'<sub>{authors}</sub></p>'
+            f'<p>{title}<br>\n'
+            f'<sub>{authors}</sub><br>\n'
+            f'<em>{venue}</em>{"，" if zh else ", "}{esc(item["year"])}'
+            f'&nbsp;·&nbsp;{"&nbsp;·&nbsp;".join(links)}</p>'
         )
 
     out.append('## 研究方向与开源项目' if zh else '## Research & Open Source')
@@ -473,7 +453,7 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
     out.append('\n'.join(f'- `{year_of(a)}` &ensp;{award_body(a)}' for a in local['awards']))
     out.append('## 专利与学术服务' if zh else '## Patents & Academic Service')
     out.append(local['service']['patents'])
-    journals = [f'*{name}*' for name in data['service']['reviewing']]
+    journals = [f'*{journal_name(name, data, zh)}*' for name in data['service']['reviewing']]
     out.append('担任 ' + ' 和 '.join(journals) + ' 的审稿人。' if zh else
                'I review for ' + ' and '.join(journals) + '.')
     return '\n\n'.join(out) + '\n'
@@ -577,7 +557,7 @@ h2{
 }
 h2 b{color:var(--accent); font-family:ui-monospace,monospace}
 h2::after{content:""; flex:1; height:1px; background:var(--line)}
-.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.cards{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
 .card{
   background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px;
 }
@@ -585,19 +565,7 @@ h2::after{content:""; flex:1; height:1px; background:var(--line)}
 .card p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.62}
 .card .wk{margin-top:12px; font-size:11px; font-family:ui-monospace,monospace; color:var(--faint); letter-spacing:-.01em}
 .pubs{display:flex; flex-direction:column; gap:12px}
-.pub{
-  display:grid; grid-template-columns:126px 1fr; gap:18px; align-items:center;
-  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px;
-}
-.pub-left{text-align:center}
-.pill{
-  display:inline-flex; align-items:center; justify-content:center; width:114px; height:26px;
-  border-radius:999px; font-size:11px; font-weight:650; border:1px solid;
-}
-.pill.accent{background:var(--accent-bg); border-color:var(--accent-bd); color:var(--accent)}
-.pill.accent2{background:var(--accent2-bg); border-color:var(--accent2-bd); color:var(--accent2)}
-.pill.slate{background:var(--slate-bg); border-color:var(--slate-bd); color:var(--slate-fg)}
-.pub-idx{margin-top:6px; font-size:11.5px; color:var(--faint); font-family:ui-monospace,monospace}
+.pub{padding:16px 0;border-bottom:1px solid var(--line)}
 .pub-title{margin:0 0 5px; font-size:15.5px; font-weight:650; line-height:1.45}
 .pub-authors{margin:0 0 5px; font-size:13px; color:var(--faint)}
 .pub-authors b{color:var(--muted)}
@@ -625,9 +593,6 @@ html[data-lang="zh"] span[data-i18n="en"], html[data-lang="zh"] a[data-i18n="en"
   .stat:nth-child(3){border-left:0; border-top:1px solid var(--line)}
   .stat:nth-child(4){border-top:1px solid var(--line)}
   .cards{grid-template-columns:1fr}
-  .pub{grid-template-columns:1fr; gap:10px}
-  .pub-left{display:flex; align-items:center; gap:10px; text-align:left}
-  .pub-idx{margin-top:0}
 }
 </style>
 </head>
@@ -715,8 +680,8 @@ def build_preview_section(data: dict, lang: str) -> str:
         for r in research
     )
     pubs_html = []
-    for idx, item in enumerate(data["publications"], start=1):
-        tone = VENUE_TONES.get(item["badge_id"], "slate")
+    for item in data["publications"]:
+        venue = journal_name(item["venue"], data, is_zh)
         authors = esc(strip_period(item["authors"]) + ".").replace(
             esc(data["display_name"]), f"<b>{esc(data['display_name'])}</b>"
         )
@@ -731,11 +696,9 @@ def build_preview_section(data: dict, lang: str) -> str:
             heading = f'{esc(item["title_zh"])}<br><small>{heading}</small>'
         pubs_html.append(
             f'<div class="pub">'
-            f'<div class="pub-left"><span class="pill {tone}">{esc(item["short_venue"])}</span>'
-            f'<div class="pub-idx">{idx:02d} · {esc(item["year"])}</div></div>'
             f'<div><p class="pub-title">{heading}</p>'
             f'<p class="pub-authors">{authors}</p>'
-            f'<p class="pub-meta"><em>{esc(item["venue"])}</em>{details}{links}</p></div>'
+            f'<p class="pub-meta"><em>{venue}</em>{details}{links}</p></div>'
             f'</div>'
         )
     os_rows = "".join(
@@ -747,7 +710,7 @@ def build_preview_section(data: dict, lang: str) -> str:
         f'<tr><td class="yr">{esc(year_of(a))}</td><td>{esc(award_body(a))}</td></tr>'
         for a in awards
     )
-    journals = ("、" if is_zh else ", ").join(f"<em>{esc(j)}</em>" for j in data["service"]["reviewing"])
+    journals = ("、" if is_zh else ", ").join(f"<em>{journal_name(j, data, is_zh)}</em>" for j in data["service"]["reviewing"])
     patents = zh["service"]["patents"] if is_zh else data["service"]["patents"]
     rev_line = (zh["service"]["reviewing_prefix"] if is_zh else "Reviewer for ") + journals + ("。" if is_zh else ".")
 
@@ -795,7 +758,7 @@ def main() -> None:
             highlights_svg(data, theme, "zh"), encoding="utf-8", newline="\n"
         )
 
-    badge_widths = write_badges(data)
+    badge_widths = write_badges()
 
     (ROOT / "README.md").write_text(
         build_readme(data, "en", badge_widths), encoding="utf-8", newline="\n"

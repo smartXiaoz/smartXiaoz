@@ -44,17 +44,17 @@ Pillow 只用于把头像裁成圆形并嵌入横幅。没装 Pillow 时脚本�
 
 ## 更新代表作
 
-在 `publications` 中替换相应条目。当前保留六篇，最后两篇依次为 Information Fusion 和 MSSP。每篇使用唯一的 `badge_id`，并同步更新两种语言的 `highlights` 概览。
+在 `publications` 中替换相应条目。当前保留六篇，顺序为 TPAMI、TNNLS、TSMC、TIE、IF 和 MSSP。`venue` 填期刊全称，`short_venue` 只填简称，并同步更新两种语言的 `highlights` 概览。
 
 ```json
 {
   "title": "Paper title",
   "title_zh": "中文译名",
-  "short_venue": "IEEE TPAMI",
+  "short_venue": "TPAMI",
   "badge_id": "tpami",
   "year": "2026",
   "authors": "Shan Zhong, Coauthor, et al.",
-  "venue": "Journal or Conference",
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
   "details": "volume:pages, year",
   "paper": "https://doi.org/...",
   "code": "https://github.com/..."
