@@ -1,5 +1,5 @@
 {
-  "name": "钟山 Zhong Shan",
+  "name": "Shan Zhong · 钟山",
   "display_name": "Shan Zhong",
   "chinese_name": "钟山",
   "title": "Associate Researcher (副研究员)",
@@ -12,15 +12,9 @@
   "github": "https://github.com/smartXiaoz",
   "orcid": "0009-0007-0802-0902",
   "avatar": "assets/avatar.png",
-  "tagline": "Embodied intelligence, reinforcement learning, and generative models.",
+  "tagline": "Embodied Intelligence  ·  Reinforcement Learning",
   "banner": {
-    "eyebrow": "Associate Researcher · UESTC",
-    "tags": [
-      "Diffusion & Flow RL",
-      "Multimodal Policies",
-      "Entropy Estimation",
-      "Robust Estimation"
-    ]
+    "eyebrow": "Associate Researcher · UESTC"
   },
   "highlights": [
     {
@@ -45,23 +39,23 @@
     }
   ],
   "bio": [
-    "I am an Associate Researcher at the University of Electronic Science and Technology of China (UESTC). I received my Ph.D. in Mechanical Engineering (Robotics) from UESTC under the supervision of Prof. Bei Peng. From 2024 to 2025, I was a CSC-sponsored visiting Ph.D. researcher at Nanyang Technological University, working with Prof. Tee Hiang Cheng.",
-    "My research interests include embodied intelligence, reinforcement learning, generative models, and signal processing. My current work focuses on diffusion- and flow-based reinforcement learning, multimodal policy and value representations, entropy estimation for exploration, and robust estimation under non-Gaussian noise."
+    "I’m an associate researcher at the University of Electronic Science and Technology of China (UESTC). I use diffusion models and flow matching to learn control policies and estimate the distribution of future returns. I also study how to extract reliable signals from noisy sensor measurements.",
+    "I earned my Ph.D. in Mechanical Engineering (Robotics) at UESTC with Prof. Bei Peng. From 2024 to 2025, I was a CSC-funded visiting Ph.D. student at Nanyang Technological University, Singapore, with Prof. Tee Hiang Cheng."
   ],
   "research": [
     {
-      "title": "Diffusion & Flow-based RL",
-      "description": "Generative critics and policies trained by diffusion and flow matching, with entropy estimation driving exploration.",
+      "title": "Diffusion and Flow Matching",
+      "description": "I use generative models to represent policies and return distributions, and entropy estimates to guide exploration.",
       "work": "FlowCritic · Information Potential · MAD3PG"
     },
     {
       "title": "Robust Estimation",
-      "description": "Entropy- and correntropy-based filtering that stays stable under heavy-tailed non-Gaussian noise and outliers.",
-      "work": "GS-RAF · MMEE · DAKF"
+      "description": "I study adaptive filters that use error entropy and correntropy to limit the effects of heavy-tailed noise and outliers.",
+      "work": "GS-RAF · DAKF"
     },
     {
       "title": "Embodied Intelligence",
-      "description": "Agents that learn from interaction, coupling generative modelling with control in physical systems.",
+      "description": "I study how agents learn closed-loop control policies through interaction with their environment.",
       "work": "MAD3PG"
     }
   ],
@@ -75,17 +69,19 @@
       "year": "2026",
       "details": "2026",
       "paper": "https://doi.org/10.1109/TPAMI.2026.3728663",
-      "code": "https://github.com/smartXiaoz/kalman_flowc"
+      "code": "https://github.com/smartXiaoz/kalman_flowc",
+      "title_zh": "FlowCritic：基于流匹配的强化学习价值估计"
     },
     {
       "title": "Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning",
-      "authors": "Shan Zhong, et al.",
+      "authors": "Shan Zhong, Xiangyu Wang, Xiaoyang Wang, et al.",
       "venue": "IEEE Transactions on Industrial Electronics",
       "short_venue": "IEEE TIE",
       "badge_id": "tie",
       "year": "2026",
       "details": "2026",
-      "paper": "https://doi.org/10.1109/TIE.2026.3699885"
+      "paper": "https://doi.org/10.1109/TIE.2026.3699885",
+      "title_zh": "信息势：一种引导扩散强化学习的新框架"
     },
     {
       "title": "Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering",
@@ -96,7 +92,8 @@
       "year": "2025",
       "details": "2025",
       "paper": "https://doi.org/10.1109/TNNLS.2025.3553872",
-      "code": "https://github.com/smartXiaoz/GS-RAF"
+      "code": "https://github.com/smartXiaoz/GS-RAF",
+      "title_zh": "在线图模型：应对自适应滤波中的非高斯噪声"
     },
     {
       "title": "Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm",
@@ -106,18 +103,20 @@
       "badge_id": "tsmc",
       "year": "2025",
       "details": "55(6):4076–4090, 2025",
-      "paper": "https://doi.org/10.1109/TSMC.2025.3547378"
+      "paper": "https://doi.org/10.1109/TSMC.2025.3547378",
+      "title_zh": "可感知异常值的递归瞬时最小误差熵算法"
     },
     {
       "title": "MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization",
       "authors": "Shan Zhong, Gang Wang, Jingkui Zhang, et al.",
       "venue": "Information Fusion",
-      "short_venue": "Info. Fusion",
+      "short_venue": "Information Fusion",
       "badge_id": "inffus",
       "year": "2026",
       "details": "129:104026, 2026",
       "paper": "https://doi.org/10.1016/j.inffus.2025.104026",
-      "code": "https://github.com/smartXiaoz/MAD3PG"
+      "code": "https://github.com/smartXiaoz/MAD3PG",
+      "title_zh": "MAD3PG：多智能体深度去噪扩散策略梯度优化框架"
     },
     {
       "title": "Kalman Filtering Based on Dynamic Perception of Measurement Noise",
@@ -128,7 +127,8 @@
       "year": "2024",
       "details": "213:111343, 2024",
       "paper": "https://doi.org/10.1016/j.ymssp.2024.111343",
-      "code": "https://github.com/smartXiaoz/DAKF"
+      "code": "https://github.com/smartXiaoz/DAKF",
+      "title_zh": "基于量测噪声动态感知的卡尔曼滤波"
     }
   ],
   "preprints": [],
@@ -136,7 +136,8 @@
     {
       "name": "kalman_flowc",
       "url": "https://github.com/smartXiaoz/kalman_flowc",
-      "description": "Reference implementation of FlowCritic — value estimation with flow matching for reinforcement learning."
+      "description": "Reference implementation of FlowCritic — value estimation with flow matching for reinforcement learning.",
+      "label": "FlowCritic"
     },
     {
       "name": "MAD3PG",
@@ -152,19 +153,14 @@
       "name": "DAKF",
       "url": "https://github.com/smartXiaoz/DAKF",
       "description": "Kalman filtering based on dynamic perception of measurement noise."
-    },
-    {
-      "name": "MMEE",
-      "url": "https://github.com/smartXiaoz/MMEE",
-      "description": "Robust adaptive filtering with an M-estimation-based minimum error entropy criterion."
     }
   ],
   "awards": [
     "Young Scientists Talent Cultivation Project — Doctoral Program, China Association for Science and Technology, 2025",
     "National Graduate Scholarship, 2025",
-    "First Prize, Tencent Kaiwu AI Agent Challenge, 2025",
+    "Provincial First Prize, Tencent Kaiwu AI Agent Challenge, 2025",
     "CSC Scholarship, 2024",
-    "First place among university teams nationwide, Air–Underwater Confrontation Intelligent Agent Challenge, 2024"
+    "First place among university teams in China, Air–Submarine Agent Challenge, 2024"
   ],
   "service": {
     "patents": "Five invention patents filed, two granted.",
@@ -176,15 +172,9 @@
   "zh": {
     "title": "副研究员",
     "institution_name": "电子科技大学",
-    "tagline": "具身智能 · 强化学习 · 生成式模型",
+    "tagline": "具身智能  ·  强化学习  ·  信号处理",
     "banner": {
-      "eyebrow": "电子科技大学 · 副研究员",
-      "tags": [
-        "扩散与流强化学习",
-        "多模态策略",
-        "熵估计",
-        "鲁棒估计"
-      ]
+      "eyebrow": "电子科技大学 · 副研究员"
     },
     "highlights": [
       {
@@ -209,23 +199,23 @@
       }
     ],
     "bio": [
-      "我现任电子科技大学副研究员，博士毕业于电子科技大学机械工程（机器人学）专业，师从彭倍教授。2024 至 2025 年间，获国家留学基金委（CSC）资助赴新加坡南洋理工大学访问学习，合作导师为 Tee Hiang Cheng 教授。",
-      "研究方向涵盖具身智能、强化学习、生成式模型与信号处理。当前重点关注基于扩散与流匹配的强化学习、多模态策略与价值表征、面向探索的熵估计，以及非高斯噪声下的鲁棒估计。"
+      "我现任电子科技大学副研究员，研究具身智能与信号处理。我用扩散模型和流匹配学习控制策略、估计未来回报的分布，也研究如何在非高斯噪声和异常值干扰下提取可靠的传感器信号。",
+      "我在电子科技大学获得机械工程（机器人方向）博士学位，师从彭倍教授。2024 至 2025 年获国家留学基金委（CSC）资助，赴新加坡南洋理工大学联合培养，合作导师为 Tee Hiang Cheng 教授。"
     ],
     "research": [
       {
-        "title": "扩散与流强化学习",
-        "description": "基于扩散与流匹配的生成式 Critic 与策略建模，结合熵估计驱动高效探索。",
+        "title": "扩散模型与流匹配",
+        "description": "用扩散模型和流匹配表示策略与价值分布，并通过熵估计引导智能体探索。",
         "work": "FlowCritic · Information Potential · MAD3PG"
       },
       {
-        "title": "非高斯鲁棒估计",
-        "description": "基于熵与相关熵的自适应滤波理论，在重尾噪声与离群值扰动下保持稳定。",
-        "work": "GS-RAF · MMEE · DAKF"
+        "title": "鲁棒估计",
+        "description": "利用误差熵和相关熵降低重尾噪声与异常值对自适应滤波的影响。",
+        "work": "GS-RAF · DAKF"
       },
       {
         "title": "具身智能",
-        "description": "面向物理系统交互学习的智能体，将生成式建模与闭环控制深度耦合。",
+        "description": "我研究智能体如何通过与物理环境交互来学习闭环控制策略。",
         "work": "MAD3PG"
       }
     ],
@@ -233,15 +223,14 @@
       "kalman_flowc": "FlowCritic 官方参考实现——面向强化学习的流匹配价值估计。",
       "MAD3PG": "多智能体深度去噪扩散策略梯度框架（Information Fusion, 2026）。",
       "GS-RAF": "面向非高斯噪声自适应滤波的在线图模型。",
-      "DAKF": "基于量测噪声动态感知的卡尔曼滤波算法。",
-      "MMEE": "基于 M 估计最小误差熵准则的鲁棒自适应滤波。"
+      "DAKF": "基于量测噪声动态感知的卡尔曼滤波算法。"
     },
     "awards": [
       "中国科协青年科技人才培育工程博士生专项计划，2025",
       "研究生国家奖学金，2025",
-      "腾讯开悟 AI 智能体挑战赛一等奖，2025",
+      "腾讯开悟智能体挑战赛省级一等奖，2025",
       "国家留学基金委（CSC）公派奖学金，2024",
-      "空水对抗智能体挑战赛全国高校第一名，2024"
+      "空潜对抗智能体博弈挑战赛全国高校第一名，2024"
     ],
     "service": {
       "patents": "共申请发明专利 5 项，已授权 2 项。",

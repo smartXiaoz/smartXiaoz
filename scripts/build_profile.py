@@ -35,9 +35,7 @@ DATA_PATH = ROOT / "profile.json"
 ASSETS = ROOT / "assets"
 BADGES = ASSETS / "badges"
 
-BANNER_W, BANNER_H = 1280, 356
 PORTRAIT_SIZE = 360
-PORTRAIT_CX, PORTRAIT_CY, PORTRAIT_R = 1084, 178, 86
 
 HIGHLIGHTS_W, HIGHLIGHTS_H = 1280, 96
 
@@ -236,166 +234,49 @@ def prepare_portrait(data: dict) -> tuple[str, str]:
 # SVG Assets: Banners, Highlights Strip, Action / Lang / Venue Badges
 # --------------------------------------------------------------------------
 
-FLOW_PATHS = [
-    "M-40 342C190 294 370 346 580 314S920 264 1100 302S1230 326 1320 298",
-    "M-40 364C220 322 420 360 680 334S990 294 1320 322",
-    "M-40 322C250 280 440 324 715 294S1020 254 1320 286",
-    "M760 -16C860 62 940 18 1030 92S1180 120 1320 68",
-]
-
-
 def banner_svg(data: dict, theme: str, lang: str, portrait_uri: str) -> str:
-    p = PALETTES[theme]
-    if lang == "zh":
-        zh = data["zh"]
-        eyebrow = zh["banner"]["eyebrow"]
-        main_name = data["chinese_name"]
-        sub_name = data["display_name"]
-        tagline = zh["tagline"]
-        tags = zh["banner"]["tags"]
-        title_attr = f"{data['chinese_name']} — {zh['institution_name']}{zh['title']}"
-        name_font = SANS_CJK
-        name_size = "60"
-        sub_offset_x = 104 + int(estimate_text_width(main_name, 60, 4)) + 10
-        name_ls = "4"
-        tag_font_size = "12.5"
-        tag_ls = "0.8"
-        eyebrow_ls = "1.6"
-        eyebrow_display = eyebrow
-        eyebrow_w = estimate_text_width(eyebrow_display, 12.0, 1.4) + 34
-    else:
-        eyebrow = data["banner"]["eyebrow"]
-        main_name = data["display_name"]
-        sub_name = data["chinese_name"]
-        tagline = data["tagline"]
-        tags = [t.upper() for t in data["banner"]["tags"]]
-        title_attr = f"{data['display_name']} — {data['title']}"
-        name_font = SERIF
-        name_size = "62"
-        sub_offset_x = 100 + int(estimate_text_width(main_name, 62, -1)) - 28
-        name_ls = "-1"
-        tag_font_size = "11.5"
-        tag_ls = "1.6"
-        eyebrow_ls = "1.8"
-        eyebrow_display = eyebrow.upper()
-        eyebrow_w = estimate_text_width(eyebrow_display, 11.5, 1.55) + 34
-
-    tag_markup = ""
-    for index, tag in enumerate(tags):
-        sep = (
-            f'<tspan fill="{p["accent"]}" letter-spacing="0">&#160;&#160;·&#160;&#160;</tspan>'
-            if index < len(tags) - 1
-            else ""
-        )
-        tag_markup += f'<tspan letter-spacing="{tag_ls}">{esc(tag)}</tspan>{sep}'
-
-    flow = "".join(
-        f'<path d="{d}" stroke="url(#flow)" stroke-width="{1.35 if index == 0 else 1.0}" '
-        f'stroke-linecap="round" opacity="{0.36 - index * 0.075}"/>'
-        for index, d in enumerate(FLOW_PATHS)
-    )
-
+    zh, dark = lang == "zh", theme == "dark"
+    local = data['zh'] if zh else data
+    name = data['chinese_name'] if zh else data['display_name']
+    other = data['display_name'] if zh else data['chinese_name']
+    position = local['banner']['eyebrow']
+    if not zh:
+        position = position.upper()
+    bg, tint, ink, muted, accent, blue = (
+        ('#0b1929', '#10384b', '#f0f7ff', '#c7d8e9', '#5eead4', '#75aaff') if dark else
+        ('#f4f9fd', '#d2edf1', '#102743', '#304f68', '#00746e', '#3275cf'))
+    # A family of smooth trajectories widens around the portrait.
+    paths = []
+    for i in range(32):
+        d = (f'M -20 {316+i*2} C 305 {372+i*2} 615 {345-i} 806 {231+i*2} '
+             f'S 1070 {-104+i*13} 1350 {76+i*8}')
+        paths.append(f'<path d="{d}"/>')
     if portrait_uri:
-        portrait = (
-            f'<image href="{portrait_uri}" x="{PORTRAIT_CX - PORTRAIT_R}" '
-            f'y="{PORTRAIT_CY - PORTRAIT_R}" width="{PORTRAIT_R * 2}" '
-            f'height="{PORTRAIT_R * 2}" preserveAspectRatio="xMidYMid slice" '
-            'clip-path="url(#portrait-clip)"/>'
-        )
+        photo = f'<image x="957" y="57" width="216" height="216" clip-path="url(#photo)" href="{portrait_uri}"/>'
     else:
-        initials = "".join(word[0] for word in data["display_name"].split()[:2]).upper()
-        portrait = (
-            f'<circle cx="{PORTRAIT_CX}" cy="{PORTRAIT_CY}" r="{PORTRAIT_R}" '
-            f'fill="{p["accent2"]}" opacity="0.16"/>'
-            f'<text x="{PORTRAIT_CX}" y="{PORTRAIT_CY + 20}" text-anchor="middle" '
-            f'font-family="{SANS}" font-size="52" font-weight="600" '
-            f'fill="{p["accent"]}">{esc(initials)}</text>'
-        )
-
-    sub_name_el = (
-        f'<text x="{sub_offset_x}" y="172" fill="{p["tertiary"]}" font-size="25" '
-        f'font-weight="500" font-family="{SANS_CJK}" opacity="0.88">{esc(sub_name)}</text>'
-    )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{BANNER_W}" height="{BANNER_H}" viewBox="0 0 {BANNER_W} {BANNER_H}" role="img" aria-labelledby="title">
-  <title id="title">{esc(title_attr)}</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="{BANNER_W}" y2="{BANNER_H}" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{p['bg_from']}"/>
-      <stop offset="1" stop-color="{p['bg_to']}"/>
-    </linearGradient>
-    <linearGradient id="accent-line" x1="0" y1="0" x2="{BANNER_W}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{p['accent']}"/>
-      <stop offset="0.48" stop-color="{p['accent2']}" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="{p['accent2']}" stop-opacity="0.08"/>
-    </linearGradient>
-    <linearGradient id="flow" x1="0" y1="0" x2="{BANNER_W}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{p['accent']}" stop-opacity="0.08"/>
-      <stop offset="0.45" stop-color="{p['accent']}"/>
-      <stop offset="1" stop-color="{p['accent2']}"/>
-    </linearGradient>
-    <linearGradient id="ring" x1="{PORTRAIT_CX - PORTRAIT_R}" y1="{PORTRAIT_CY - PORTRAIT_R}" x2="{PORTRAIT_CX + PORTRAIT_R}" y2="{PORTRAIT_CY + PORTRAIT_R}" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{p['accent']}"/>
-      <stop offset="1" stop-color="{p['accent2']}"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="{PORTRAIT_CX}" cy="{PORTRAIT_CY - 12}" r="360" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{p['accent']}" stop-opacity="{p['glow_opacity']}"/>
-      <stop offset="1" stop-color="{p['accent']}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="120" cy="40" r="340" gradientUnits="userSpaceOnUse">
-      <stop stop-color="{p['accent2']}" stop-opacity="{p['glow2_opacity']}"/>
-      <stop offset="1" stop-color="{p['accent2']}" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="1.2" cy="1.2" r="1.2" fill="{p['dots']}" fill-opacity="{p['dots_opacity']}"/>
-    </pattern>
-    <clipPath id="frame">
-      <rect width="{BANNER_W}" height="{BANNER_H}" rx="18"/>
-    </clipPath>
-    <clipPath id="portrait-clip">
-      <circle cx="{PORTRAIT_CX}" cy="{PORTRAIT_CY}" r="{PORTRAIT_R}"/>
-    </clipPath>
-  </defs>
-
-  <g clip-path="url(#frame)">
-    <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#bg)"/>
-    <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#dots)"/>
-    <ellipse cx="{PORTRAIT_CX}" cy="{PORTRAIT_CY - 12}" rx="370" ry="320" fill="url(#glow)"/>
-    <ellipse cx="120" cy="40" rx="340" ry="260" fill="url(#glow2)"/>
-
-    <g fill="none">{flow}</g>
-
-    <circle cx="{PORTRAIT_CX}" cy="{PORTRAIT_CY}" r="{PORTRAIT_R + 22}" fill="none"
-            stroke="{p['line']}" stroke-opacity="{p['line_opacity']}" stroke-width="1"
-            stroke-dasharray="2 8" stroke-linecap="round"/>
-    <circle cx="{PORTRAIT_CX}" cy="{PORTRAIT_CY}" r="{PORTRAIT_R + 10}" fill="none"
-            stroke="url(#ring)" stroke-width="1.6" opacity="0.88"/>
-    {portrait}
-
-    <g font-family="{SANS_CJK}">
-      <rect x="92" y="68" width="{int(round(eyebrow_w))}" height="28" rx="14"
-            fill="{p['accent_bg']}" stroke="{p['accent_border']}" stroke-width="1"/>
-      <circle cx="107" cy="82" r="3" fill="{p['accent']}"/>
-      <text x="118" y="86" fill="{p['accent']}" font-size="{'12' if lang == 'zh' else '11.2'}" font-weight="600"
-            letter-spacing="{eyebrow_ls}">{esc(eyebrow_display)}</text>
-
-      <text x="92" y="176" fill="{p['primary']}" font-size="{name_size}" font-weight="600"
-            letter-spacing="{name_ls}" font-family="{name_font}">{esc(main_name)}</text>
-      {sub_name_el}
-
-      <text x="96" y="218" fill="{p['secondary']}" font-size="18.5"
-            font-family="{SANS_CJK}">{esc(tagline)}</text>
-
-      <line x1="96" y1="250" x2="884" y2="250" stroke="{p['line']}"
-            stroke-opacity="{p['line_opacity']}"/>
-
-      <text x="96" y="286" fill="{p['tertiary']}" font-size="{tag_font_size}" font-weight="500">{tag_markup}</text>
-    </g>
-
-    <rect width="{BANNER_W}" height="3.5" fill="url(#accent-line)" opacity="0.95"/>
-  </g>
-  <rect x="0.75" y="0.75" width="{BANNER_W - 1.5}" height="{BANNER_H - 1.5}" rx="17.5"
-        fill="none" stroke="{p['frame_border']}" stroke-opacity="{p['frame_opacity']}" stroke-width="1.5"/>
+        initials = ''.join(x[0] for x in data['display_name'].split())
+        photo = (f'<text x="1065" y="190" text-anchor="middle" font-size="74" '
+                 f'fill="{accent}">{esc(initials)}</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 330" width="1280" height="330">
+<title>{esc(name)} · {esc(position)}</title>
+<defs>
+  <linearGradient id="bg"><stop stop-color="{bg}"/><stop offset=".45" stop-color="{bg}"/><stop offset="1" stop-color="{tint}"/></linearGradient>
+  <linearGradient id="flow">
+    <stop stop-color="{accent}" stop-opacity="0"/><stop offset=".55" stop-color="{accent}" stop-opacity=".38"/>
+    <stop offset="1" stop-color="{blue}" stop-opacity=".65"/>
+  </linearGradient>
+  <clipPath id="photo"><circle cx="1065" cy="165" r="108"/></clipPath>
+</defs>
+<rect width="1280" height="330" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="url(#flow)" stroke-width="1.6">{''.join(paths)}</g>
+<circle cx="1065" cy="165" r="117" fill="{bg}" stroke="{accent}" stroke-width="1.5"/>
+{photo}
+<g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" xml:space="preserve">
+  <path d="M76 77h48" stroke="{accent}" stroke-width="5"/>
+  <text x="143" y="85" font-size="24" font-weight="600" letter-spacing="3" fill="{accent}">{esc(position)}</text>
+  <text x="72" y="192" font-family="Georgia, 'Times New Roman', 'Noto Serif CJK SC', serif" font-size="96" font-weight="bold" fill="{ink}">{esc(name)}<tspan dx="32" font-size="46" font-weight="normal" fill="{muted}">{esc(other)}</tspan></text>
+  <text x="76" y="255" font-size="30" fill="{muted}">{esc(local['tagline'])}</text>
+</g>
 </svg>
 '''
 
@@ -523,7 +404,7 @@ def write_badges(data: dict) -> dict[str, int]:
                 tone=tone,
                 height=26,
                 font_size=11.0,
-                fixed_width=114,
+                fixed_width=122,
                 font_family=SANS,
             )
             (BADGES / f"venue-{bid}-{theme}.svg").write_text(svg, encoding="utf-8", newline="\n")
@@ -537,211 +418,66 @@ def write_badges(data: dict) -> dict[str, int]:
 # --------------------------------------------------------------------------
 
 def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
-    is_zh = lang == "zh"
-    zh = data["zh"]
-    institution = data["institution"]
+    zh = lang == 'zh'
+    local = data['zh'] if zh else data
+    banner = 'assets/banner-zh' if zh else 'assets/banner'
+    alt = f"{data['name']} · {local['banner']['eyebrow']}"
 
-    if is_zh:
-        banner_base = "assets/banner-zh"
-        highlights_base = "assets/highlights-zh"
-        banner_alt = f"{data['chinese_name']} — {zh['institution_name']}{zh['title']}"
-        highlights_alt = "个人概览"
-        bio = zh["bio"]
-        research_title = "研究方向"
-        research = zh["research"]
-        pub_title = "代表性论文（6 篇）"
-        os_title = "开源项目"
-        os_col_repo, os_col_desc = "仓库", "简介"
-        awards_title = "荣誉与奖励"
-        awards_col_year, awards_col_item = "年份", "荣誉 / 奖项"
-        awards = zh["awards"]
-        service_title = "学术服务"
-        patents_text = zh["service"]["patents"]
-        reviewing_prefix = zh["service"]["reviewing_prefix"]
-        lang_switch = (
-            f'<a href="README.md">{picture_tag("assets/badges/lang-en", "English", str(badge_widths["lang-en"]), "30")}</a>'
-            f'&nbsp;&nbsp;'
-            f'{picture_tag("assets/badges/lang-zh-active", "中文", str(badge_widths["lang-zh-active"]), "30")}'
-        )
-        footer_left = f'由 <a href="profile.json"><code>profile.json</code></a> 与 <a href="scripts/build_profile.py"><code>scripts/build_profile.py</code></a> 自动生成'
-        footer_right = '<a href="README.md">English Version</a>'
-        paper_label = "论文"
-        code_label = "代码"
-        venue_col = "期刊"
-        paper_col = "论文信息"
-    else:
-        banner_base = "assets/banner"
-        highlights_base = "assets/highlights"
-        banner_alt = f"{data['name']} — {data['title']}, {institution['short_name']}"
-        highlights_alt = "Academic Snapshot"
-        bio = data["bio"]
-        research_title = "Research Interests"
-        research = data["research"]
-        pub_title = "Selected Publications"
-        os_title = "Open Source"
-        os_col_repo, os_col_desc = "Repository", "Description"
-        awards_title = "Honors & Awards"
-        awards_col_year, awards_col_item = "Year", "Honor / Award"
-        awards = data["awards"]
-        service_title = "Academic Service"
-        patents_text = data["service"]["patents"]
-        reviewing_prefix = "Reviewer for "
-        lang_switch = (
-            f'{picture_tag("assets/badges/lang-en-active", "English", str(badge_widths["lang-en-active"]), "30")}'
-            f'&nbsp;&nbsp;'
-            f'<a href="README_zh.md">{picture_tag("assets/badges/lang-zh", "中文", str(badge_widths["lang-zh"]), "30")}</a>'
-        )
-        footer_left = 'Generated from <a href="profile.json"><code>profile.json</code></a> by <a href="scripts/build_profile.py"><code>scripts/build_profile.py</code></a>'
-        footer_right = '<a href="README_zh.md">中文版本</a>'
-        paper_label = "Paper"
-        code_label = "Code"
-        venue_col = "Venue"
-        paper_col = "Publication"
+    def button(key, label, url=None):
+        badge = picture_tag(f'assets/badges/{key}', label, str(round(badge_widths[key] * 0.90)), '27')
+        return f'<a href="{esc(url)}">{badge}</a>' if url else badge
 
-    out: list[str] = [
-        "<!-- Generated from profile.json by scripts/build_profile.py. Do not edit by hand. -->",
-        "",
-        '<p align="center">',
-        f'  {picture_tag(banner_base, banner_alt, "100%")}',
-        "</p>",
-        "",
-        '<p align="center">',
-        f'  <a href="mailto:{esc(data["email"])}">{picture_tag("assets/badges/btn-email", "Email", str(badge_widths["btn-email"]), "30")}</a>'
-        f'&nbsp;&nbsp;'
-        f'<a href="{esc(data["github"])}">{picture_tag("assets/badges/btn-github", "GitHub", str(badge_widths["btn-github"]), "30")}</a>'
-        f'&nbsp;&nbsp;'
-        f'<a href="https://orcid.org/{esc(data["orcid"])}">{picture_tag("assets/badges/btn-orcid", "ORCID", str(badge_widths["btn-orcid"]), "30")}</a>'
-        f'&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;'
-        f'{lang_switch}',
-        "</p>",
-        "",
-        '<p align="center">',
-        f'  {picture_tag(highlights_base, highlights_alt, "100%")}',
-        "</p>",
-        "",
+    nav = [
+        button('lang-en', 'English', 'README.md') if zh else button('lang-en-active', 'English'),
+        button('lang-zh-active', '中文') if zh else button('lang-zh', '中文', 'README_zh.md'),
+        button('btn-email', 'Email', 'mailto:' + data['email']),
+        button('btn-orcid', 'ORCID', 'https://orcid.org/' + data['orcid']),
     ]
-
-    for paragraph in bio:
-        out.extend([paragraph, ""])
-
-    # Research 3-column table
-    out.extend([f"## {research_title}", "", "<table>", "  <tr>"])
-    for item in research:
-        work_line = f"<br><br><sub><code>{esc(item['work'])}</code></sub>" if item.get("work") else ""
+    out = [
+        '<!-- Generated from profile.json by scripts/build_profile.py. Do not edit by hand. -->',
+        picture_tag(banner, alt, '100%'),
+        f'<p align="center">{" ".join(nav)}</p>',
+        *local['bio'],
+    ]
+    papers = data['publications']
+    out.append(f'## 代表性论文（{len(papers)} 篇）' if zh else '## Selected Publications')
+    for item in papers:
+        label = 'venue-' + item['badge_id']
+        badge = picture_tag(f'assets/badges/{label}', item['short_venue'], str(badge_widths[label]), '26')
+        author = esc(data['display_name'])
+        authors = esc(item['authors']).replace(author, f'<strong>{author}</strong>')
+        title = '<strong>' + esc(item['title_zh'] if zh else item['title']) + '</strong>'
+        if zh:
+            title += f'<br><em>{esc(item["title"])}</em>'
+        links = [f'<a href="{esc(item["paper"])}">{"论文" if zh else "Paper"}</a>']
+        if item.get('code'):
+            links.append(f'<a href="{esc(item["code"])}">{"代码" if zh else "Code"}</a>')
+        citation = esc(item['venue'] + ', ' + item['details'])
         out.append(
-            f'    <td width="33.33%" valign="top">'
-            f'<strong>{esc(item["title"])}</strong><br><br>'
-            f'{esc(item["description"])}{work_line}'
-            f'</td>'
+            f'<p>{badge} &nbsp;<sup><span title="{citation}">{esc(item["year"])}</span>'
+            f' &nbsp;·&nbsp; {" &nbsp;·&nbsp; ".join(links)}</sup><br>\n'
+            f'{title}<br>\n'
+            f'<sub>{authors}</sub></p>'
         )
-    out.extend(["  </tr>", "</table>", ""])
 
-    # Selected Publications table (6 representative papers)
-    out.extend([
-        f"## {pub_title}",
-        "",
-        "<table>",
-        f'  <thead><tr><th align="center" width="136">{venue_col}</th><th align="left">{paper_col}</th></tr></thead>',
-        "  <tbody>",
-    ])
-    pubs = list(data.get("preprints", [])) + list(data["publications"])
-    for idx, item in enumerate(pubs, start=1):
-        bid = item["badge_id"]
-        authors_html = esc(strip_period(item["authors"]) + ".").replace(
-            esc(data.get("display_name", "Shan Zhong")),
-            f'<strong>{esc(data.get("display_name", "Shan Zhong"))}</strong>',
-        )
-        meta_parts = [f'<em>{esc(item["venue"])}</em>']
-        if item.get("details"):
-            meta_parts.append(esc(item["details"]))
-        meta_str = ", ".join(meta_parts)
+    out.append('## 研究方向与开源项目' if zh else '## Research & Open Source')
+    repos = {repo.get('label', repo['name']): repo['url'] for repo in data['open_source']}
+    for topic in local['research']:
+        links = []
+        for name in topic['work'].split(' · '):
+            links.append(f'[{name}]({repos[name]})' if name in repos else name)
+        out.append(f"**{topic['title']}** &ensp; {topic['description']}<br>\n"
+                   f"<sub>{' · '.join(links)}</sub>")
 
-        links = [f'<a href="{esc(item["paper"])}">{paper_label} ↗</a>']
-        if item.get("code"):
-            links.append(f'<a href="{esc(item["code"])}">{code_label} ↗</a>')
-        links_str = " &nbsp;·&nbsp; ".join(links)
+    out.append('## 荣誉与奖励' if zh else '## Honors & Awards')
+    out.append('\n'.join(f'- `{year_of(a)}` &ensp;{award_body(a)}' for a in local['awards']))
+    out.append('## 专利与学术服务' if zh else '## Patents & Academic Service')
+    out.append(local['service']['patents'])
+    journals = [f'*{name}*' for name in data['service']['reviewing']]
+    out.append('担任 ' + ' 和 '.join(journals) + ' 的审稿人。' if zh else
+               'I review for ' + ' and '.join(journals) + '.')
+    return '\n\n'.join(out) + '\n'
 
-        badge_html = picture_tag(
-            f"assets/badges/venue-{bid}",
-            item["short_venue"],
-            "114",
-            "26",
-        )
-        out.extend([
-            "    <tr>",
-            f'      <td align="center" valign="middle">{badge_html}<br><sub><code>{idx:02d}</code> · {esc(item["year"])}</sub></td>',
-            f'      <td valign="middle">'
-            f'<strong>{esc(item["title"])}</strong><br>'
-            f'<sub>{authors_html}</sub><br>'
-            f'<sub>{meta_str} &nbsp;·&nbsp; {links_str}</sub>'
-            f'</td>',
-            "    </tr>",
-        ])
-    out.extend(["  </tbody>", "</table>", ""])
-
-    # Open Source table
-    if data.get("open_source"):
-        out.extend([
-            f"## {os_title}",
-            "",
-            "<table>",
-            f'  <thead><tr><th align="left" width="150">{os_col_repo}</th><th align="left">{os_col_desc}</th></tr></thead>',
-            "  <tbody>",
-        ])
-        for repo in data["open_source"]:
-            desc = zh["open_source"].get(repo["name"], repo["description"]) if is_zh else repo["description"]
-            out.append(
-                f'    <tr>'
-                f'<td><a href="{esc(repo["url"])}"><strong><code>{esc(repo["name"])}</code></strong></a></td>'
-                f'<td>{esc(desc)}</td>'
-                f'</tr>'
-            )
-        out.extend(["  </tbody>", "</table>", ""])
-
-    # Honors & Awards table
-    if awards:
-        out.extend([
-            f"## {awards_title}",
-            "",
-            "<table>",
-            f'  <thead><tr><th align="center" width="76">{awards_col_year}</th><th align="left">{awards_col_item}</th></tr></thead>',
-            "  <tbody>",
-        ])
-        for award in awards:
-            yr = year_of(award)
-            out.append(
-                f'    <tr>'
-                f'<td align="center"><code>{esc(yr)}</code></td>'
-                f'<td>{esc(award_body(award))}</td>'
-                f'</tr>'
-            )
-        out.extend(["  </tbody>", "</table>", ""])
-
-    # Academic Service
-    service = data.get("service") or {}
-    if service.get("patents") or service.get("reviewing"):
-        journals = ("、" if is_zh else ", ").join(f"*{name}*" for name in service["reviewing"])
-        end_punct = "。" if is_zh else "."
-        out.extend([
-            f"## {service_title}",
-            "",
-            f"- **{'发明专利' if is_zh else 'Patents'}**: {patents_text}",
-            f"- **{'期刊审稿' if is_zh else 'Reviewing'}**: {reviewing_prefix}{journals}{end_punct}",
-            "",
-        ])
-
-    out.extend([
-        "---",
-        "",
-        f'<p align="center"><sub>{footer_left} &nbsp;·&nbsp; {footer_right}</sub></p>',
-        "",
-    ])
-    return "\n".join(out)
-
-
-# --------------------------------------------------------------------------
-# Interactive Bilingual Preview HTML
-# --------------------------------------------------------------------------
 
 PREVIEW_TEMPLATE = Template('''<!doctype html>
 <html lang="en" data-lang="en">
@@ -990,11 +726,14 @@ def build_preview_section(data: dict, lang: str) -> str:
         if item.get("code"):
             links += f'<a href="{esc(item["code"])}">{c_lbl} ↗</a>'
         details = f", {esc(item['details'])}" if item.get("details") else ""
+        heading = esc(item["title"])
+        if is_zh:
+            heading = f'{esc(item["title_zh"])}<br><small>{heading}</small>'
         pubs_html.append(
             f'<div class="pub">'
             f'<div class="pub-left"><span class="pill {tone}">{esc(item["short_venue"])}</span>'
             f'<div class="pub-idx">{idx:02d} · {esc(item["year"])}</div></div>'
-            f'<div><p class="pub-title">{esc(item["title"])}</p>'
+            f'<div><p class="pub-title">{heading}</p>'
             f'<p class="pub-authors">{authors}</p>'
             f'<p class="pub-meta"><em>{esc(item["venue"])}</em>{details}{links}</p></div>'
             f'</div>'

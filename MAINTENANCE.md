@@ -20,7 +20,7 @@ Start-Process .\preview.html
 确认无误后提交并推送：
 
 ```powershell
-git add profile.json README.md preview.html assets/
+git add profile.json README.md README_zh.md preview.html assets/
 git commit -m "Update profile"
 git push
 ```
@@ -35,21 +35,24 @@ Pillow 只用于把头像裁成圆形并嵌入横幅。没装 Pillow 时脚本�
 | `title` / `institution` | 职位与单位，出现在页脚和横幅副标题 |
 | `tagline` | 一句话研究定位，显示在横幅姓名下方 |
 | `banner.eyebrow` | 横幅顶部小字，建议保持简短（如 `Associate Researcher · UESTC`） |
-| `banner.tags` | 横幅底部 3–4 个关键词，会自动转大写 |
 | `bio` | 字符串数组，每段一个元素 |
 | `research` | 研究方向卡片：`title`、`description`、`work`（相关论文/仓库，可留空） |
-| `publications` / `preprints` | 论文列表，预印本会排在最前 |
+| `publications` | 中英文共用一份代表作列表，按数组顺序展示。中文页同时展示译名和原题。 |
 | `open_source` | 开源仓库：`name`、`url`、`description` |
 | `awards` | 奖项字符串数组，末尾年份会自动提取到左侧年份列 |
 | `service` | `patents`（专利说明）与 `reviewing`（审稿期刊数组） |
 
-## 添加论文
+## 更新代表作
 
-在 `publications` 数组中复制一个对象并修改：
+在 `publications` 中替换相应条目。当前保留六篇，最后两篇依次为 Information Fusion 和 MSSP。每篇使用唯一的 `badge_id`，并同步更新两种语言的 `highlights` 概览。
 
 ```json
 {
   "title": "Paper title",
+  "title_zh": "中文译名",
+  "short_venue": "IEEE TPAMI",
+  "badge_id": "tpami",
+  "year": "2026",
   "authors": "Shan Zhong, Coauthor, et al.",
   "venue": "Journal or Conference",
   "details": "volume:pages, year",
@@ -62,7 +65,7 @@ Pillow 只用于把头像裁成圆形并嵌入横幅。没装 Pillow 时脚本�
 
 ## 更换头像
 
-用新的正方形图片替换 `assets/avatar.png`（文件名不变）。重新运行脚本后，`assets/avatar-round.png` 和两张横幅会一起更新。
+用新的正方形图片替换 `assets/avatar.png`（文件名不变）。重新运行脚本后，`assets/avatar-round.png` 和四张横幅会一起更新。
 
 ## 关于仓库地址
 
