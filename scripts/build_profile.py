@@ -13,7 +13,7 @@ Outputs:
     assets/banner-zh-{light,dark}.svg        Chinese hero banner
     assets/highlights-{light,dark}.svg       English snapshot strip
     assets/highlights-zh-{light,dark}.svg    Chinese snapshot strip
-    assets/badges/*.svg                      Contact and language buttons
+    assets/badges/*.svg                      Contact, language and journal badges
     assets/avatar-round.png                  Circular portrait for preview.html
 
 The banner embeds a cropped portrait when Pillow is installed; otherwise it
@@ -364,7 +364,15 @@ def pill_svg(
     return svg, w
 
 
-def write_badges() -> dict[str, int]:
+VENUE_TONES = {"tpami": "accent", "tnnls": "accent2", "tsmc": "accent2", "tie": "accent2"}
+VENUE_WIDTH, VENUE_HEIGHT = 98, 26
+
+
+def venue_key(item: dict) -> str:
+    return "venue-" + item["badge_id"]
+
+
+def write_badges(data: dict) -> dict[str, int]:
     BADGES.mkdir(parents=True, exist_ok=True)
     widths: dict[str, int] = {}
 
@@ -382,6 +390,14 @@ def write_badges() -> dict[str, int]:
             svg, w = pill_svg(label, theme, tone=tone, height=30, font_size=12.5, pad_x=15, dot=dot)
             (BADGES / f"{bid}-{theme}.svg").write_text(svg, encoding="utf-8", newline="\n")
             widths[bid] = w
+
+    for item in data["publications"]:
+        key = venue_key(item)
+        tone = VENUE_TONES.get(item["badge_id"], "slate")
+        for theme in ("light", "dark"):
+            svg, _ = pill_svg(item["short_venue"], theme, tone=tone, height=VENUE_HEIGHT,
+                              fixed_width=VENUE_WIDTH, font_size=12, font_family=SANS)
+            (BADGES / f"{key}-{theme}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
     return widths
 
@@ -436,9 +452,11 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
         if zh:
             title += f'<br><em>{esc(item["title"])}</em>'
         link = f'<a href="{esc(item["paper"])}">{"论&#8288;文" if zh else "Paper"}</a>'
-        venue = journal_name(item['venue'], data, zh)
+        venue = esc(item['venue'])
+        badge = picture_tag(f'assets/badges/{venue_key(item)}', item['short_venue'],
+                            str(VENUE_WIDTH), str(VENUE_HEIGHT))
         out.append(
-            f'<p>{title}<br>\n'
+            f'<p>{badge}<br>\n{title}<br>\n'
             f'<sub>{authors}</sub><br>\n'
             f'<em>{venue}</em>{"，" if zh else ", "}{esc(item["year"])}'
             f'&nbsp;·&nbsp;{link}</p>'
@@ -568,6 +586,7 @@ h2::after{content:""; flex:1; height:1px; background:var(--line)}
 .card p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.62}
 .pubs{display:flex; flex-direction:column; gap:12px}
 .pub{padding:16px 0;border-bottom:1px solid var(--line)}
+.venue{vertical-align:top;margin-bottom:7px}
 .pub-title{margin:0 0 5px; font-size:15.5px; font-weight:650; line-height:1.45}
 .pub-authors{margin:0 0 5px; font-size:13px; color:var(--faint)}
 .pub-authors b{color:var(--muted)}
@@ -683,7 +702,9 @@ def build_preview_section(data: dict, lang: str) -> str:
     )
     pubs_html = []
     for item in data["publications"]:
-        venue = journal_name(item["venue"], data, is_zh)
+        venue = esc(item["venue"])
+        key = venue_key(item)
+        label = esc(item["short_venue"])
         authors = esc(strip_period(item["authors"]) + ".").replace(
             esc(data["display_name"]), f"<b>{esc(data['display_name'])}</b>"
         )
@@ -695,6 +716,8 @@ def build_preview_section(data: dict, lang: str) -> str:
             heading = f'{esc(item["title_zh"])}<br><small>{heading}</small>'
         pubs_html.append(
             f'<div class="pub">'
+            f'<img class="venue banner-light" src="assets/badges/{key}-light.svg" alt="{label}">'
+            f'<img class="venue banner-dark" src="assets/badges/{key}-dark.svg" alt="{label}">'
             f'<div><p class="pub-title">{heading}</p>'
             f'<p class="pub-authors">{authors}</p>'
             f'<p class="pub-meta"><em>{venue}</em>{details}{links}</p></div>'
@@ -755,7 +778,7 @@ def main() -> None:
             highlights_svg(data, theme, "zh"), encoding="utf-8", newline="\n"
         )
 
-    badge_widths = write_badges()
+    badge_widths = write_badges(data)
 
     (ROOT / "README.md").write_text(
         build_readme(data, "en", badge_widths), encoding="utf-8", newline="\n"

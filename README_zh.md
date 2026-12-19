@@ -13,29 +13,35 @@
 
 ## 部分论文
 
-<p><strong>FlowCritic：基于流匹配的强化学习价值估计</strong><br><em>FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning</em><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tpami-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tpami-light.svg"><img src="assets/badges/venue-tpami-light.svg" width="98" height="26" alt="TPAMI"></picture><br>
+<strong>FlowCritic：基于流匹配的强化学习价值估计</strong><br><em>FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning</em><br>
 <sub><strong>Shan Zhong</strong>, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng</sub><br>
-<em>IEEE Transactions on Pattern Analysis and Machine Intelligence（TPAMI）</em>，2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TPAMI.2026.3728663">论&#8288;文</a></p>
+<em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>，2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TPAMI.2026.3728663">论&#8288;文</a></p>
 
-<p><strong>在线图模型：应对自适应滤波中的非高斯噪声</strong><br><em>Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering</em><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tnnls-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tnnls-light.svg"><img src="assets/badges/venue-tnnls-light.svg" width="98" height="26" alt="TNNLS"></picture><br>
+<strong>在线图模型：应对自适应滤波中的非高斯噪声</strong><br><em>Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering</em><br>
 <sub><strong>Shan Zhong</strong>, Gang Wang, Kah Chan Teh, Jiacheng He, Tee Hiang Cheng, Bei Peng</sub><br>
-<em>IEEE Transactions on Neural Networks and Learning Systems（TNNLS）</em>，2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TNNLS.2025.3553872">论&#8288;文</a></p>
+<em>IEEE Transactions on Neural Networks and Learning Systems</em>，2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TNNLS.2025.3553872">论&#8288;文</a></p>
 
-<p><strong>可感知异常值的递归瞬时最小误差熵算法</strong><br><em>Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm</em><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tsmc-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tsmc-light.svg"><img src="assets/badges/venue-tsmc-light.svg" width="98" height="26" alt="TSMC"></picture><br>
+<strong>可感知异常值的递归瞬时最小误差熵算法</strong><br><em>Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm</em><br>
 <sub><strong>Shan Zhong</strong>, Bei Peng, Ziyi Wang, et al.</sub><br>
-<em>IEEE Transactions on Systems, Man, and Cybernetics: Systems（TSMC）</em>，2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TSMC.2025.3547378">论&#8288;文</a></p>
+<em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>，2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TSMC.2025.3547378">论&#8288;文</a></p>
 
-<p><strong>信息势：一种引导扩散强化学习的新框架</strong><br><em>Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning</em><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tie-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tie-light.svg"><img src="assets/badges/venue-tie-light.svg" width="98" height="26" alt="TIE"></picture><br>
+<strong>信息势：一种引导扩散强化学习的新框架</strong><br><em>Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning</em><br>
 <sub><strong>Shan Zhong</strong>, Xiangyu Wang, Xiaoyang Wang, et al.</sub><br>
-<em>IEEE Transactions on Industrial Electronics（TIE）</em>，2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TIE.2026.3699885">论&#8288;文</a></p>
+<em>IEEE Transactions on Industrial Electronics</em>，2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TIE.2026.3699885">论&#8288;文</a></p>
 
-<p><strong>MAD3PG：多智能体深度去噪扩散策略梯度优化框架</strong><br><em>MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization</em><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-inffus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-inffus-light.svg"><img src="assets/badges/venue-inffus-light.svg" width="98" height="26" alt="IF"></picture><br>
+<strong>MAD3PG：多智能体深度去噪扩散策略梯度优化框架</strong><br><em>MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization</em><br>
 <sub><strong>Shan Zhong</strong>, Gang Wang, Jingkui Zhang, et al.</sub><br>
-<em>Information Fusion（IF）</em>，2026&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.inffus.2025.104026">论&#8288;文</a></p>
+<em>Information Fusion</em>，2026&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.inffus.2025.104026">论&#8288;文</a></p>
 
-<p><strong>基于量测噪声动态感知的卡尔曼滤波</strong><br><em>Kalman Filtering Based on Dynamic Perception of Measurement Noise</em><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-mssp-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-mssp-light.svg"><img src="assets/badges/venue-mssp-light.svg" width="98" height="26" alt="MSSP"></picture><br>
+<strong>基于量测噪声动态感知的卡尔曼滤波</strong><br><em>Kalman Filtering Based on Dynamic Perception of Measurement Noise</em><br>
 <sub><strong>Shan Zhong</strong>, Bei Peng, Jiacheng He, et al.</sub><br>
-<em>Mechanical Systems and Signal Processing（MSSP）</em>，2024&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.ymssp.2024.111343">论&#8288;文</a></p>
+<em>Mechanical Systems and Signal Processing</em>，2024&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.ymssp.2024.111343">论&#8288;文</a></p>
 
 ## 研究方向
 

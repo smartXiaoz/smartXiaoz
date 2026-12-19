@@ -44,7 +44,7 @@ Pillow 只用于把头像裁成圆形并嵌入横幅。没装 Pillow 时脚本�
 
 ## 更新部分论文
 
-在 `publications` 中替换相应条目。当前顺序为 TPAMI、TNNLS、TSMC、TIE、IF 和 MSSP。`venue` 填期刊全称，`short_venue` 只填简称，并同步更新两种语言的 `highlights` 概览。
+在 `publications` 中替换相应条目。当前顺序为 TPAMI、TNNLS、TSMC、TIE、IF 和 MSSP。`venue` 填期刊全称，`short_venue` 填题目上方色条中的简称，`badge_id` 用作色条文件名。同步更新两种语言的 `highlights` 概览。
 
 ```json
 {

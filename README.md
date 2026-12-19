@@ -13,29 +13,35 @@ AIQ in motion</a> &nbsp;·&nbsp; 14 s &nbsp;·&nbsp; <a href="https://raw.github
 
 ## Selected Publications
 
-<p><strong>FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning</strong><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tpami-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tpami-light.svg"><img src="assets/badges/venue-tpami-light.svg" width="98" height="26" alt="TPAMI"></picture><br>
+<strong>FlowCritic: Bridging Value Estimation with Flow Matching in Reinforcement Learning</strong><br>
 <sub><strong>Shan Zhong</strong>, Shutong Ding, He Diao, Xiangyu Wang, Kah Chan Teh, Bei Peng</sub><br>
-<em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TPAMI.2026.3728663">Paper</a></p>
+<em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TPAMI.2026.3728663">Paper</a></p>
 
-<p><strong>Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering</strong><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tnnls-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tnnls-light.svg"><img src="assets/badges/venue-tnnls-light.svg" width="98" height="26" alt="TNNLS"></picture><br>
+<strong>Online Graph Models: Tackling the Challenges of Non-Gaussian Noise in Adaptive Filtering</strong><br>
 <sub><strong>Shan Zhong</strong>, Gang Wang, Kah Chan Teh, Jiacheng He, Tee Hiang Cheng, Bei Peng</sub><br>
-<em>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</em>, 2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TNNLS.2025.3553872">Paper</a></p>
+<em>IEEE Transactions on Neural Networks and Learning Systems</em>, 2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TNNLS.2025.3553872">Paper</a></p>
 
-<p><strong>Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm</strong><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tsmc-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tsmc-light.svg"><img src="assets/badges/venue-tsmc-light.svg" width="98" height="26" alt="TSMC"></picture><br>
+<strong>Outlier-Aware Recursive Instantaneous Minimum Error Entropy Algorithm</strong><br>
 <sub><strong>Shan Zhong</strong>, Bei Peng, Ziyi Wang, et al.</sub><br>
-<em>IEEE Transactions on Systems, Man, and Cybernetics: Systems (TSMC)</em>, 2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TSMC.2025.3547378">Paper</a></p>
+<em>IEEE Transactions on Systems, Man, and Cybernetics: Systems</em>, 2025&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TSMC.2025.3547378">Paper</a></p>
 
-<p><strong>Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning</strong><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-tie-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-tie-light.svg"><img src="assets/badges/venue-tie-light.svg" width="98" height="26" alt="TIE"></picture><br>
+<strong>Information Potential: A Novel Guidance Framework for Diffusion Reinforcement Learning</strong><br>
 <sub><strong>Shan Zhong</strong>, Xiangyu Wang, Xiaoyang Wang, et al.</sub><br>
-<em>IEEE Transactions on Industrial Electronics (TIE)</em>, 2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TIE.2026.3699885">Paper</a></p>
+<em>IEEE Transactions on Industrial Electronics</em>, 2026&nbsp;·&nbsp;<a href="https://doi.org/10.1109/TIE.2026.3699885">Paper</a></p>
 
-<p><strong>MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization</strong><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-inffus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-inffus-light.svg"><img src="assets/badges/venue-inffus-light.svg" width="98" height="26" alt="IF"></picture><br>
+<strong>MAD3PG: A Framework for Multi-Agent Deep Denoising Diffusion Policy Gradient Optimization</strong><br>
 <sub><strong>Shan Zhong</strong>, Gang Wang, Jingkui Zhang, et al.</sub><br>
-<em>Information Fusion (IF)</em>, 2026&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.inffus.2025.104026">Paper</a></p>
+<em>Information Fusion</em>, 2026&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.inffus.2025.104026">Paper</a></p>
 
-<p><strong>Kalman Filtering Based on Dynamic Perception of Measurement Noise</strong><br>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/venue-mssp-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badges/venue-mssp-light.svg"><img src="assets/badges/venue-mssp-light.svg" width="98" height="26" alt="MSSP"></picture><br>
+<strong>Kalman Filtering Based on Dynamic Perception of Measurement Noise</strong><br>
 <sub><strong>Shan Zhong</strong>, Bei Peng, Jiacheng He, et al.</sub><br>
-<em>Mechanical Systems and Signal Processing (MSSP)</em>, 2024&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.ymssp.2024.111343">Paper</a></p>
+<em>Mechanical Systems and Signal Processing</em>, 2024&nbsp;·&nbsp;<a href="https://doi.org/10.1016/j.ymssp.2024.111343">Paper</a></p>
 
 ## Research
 
