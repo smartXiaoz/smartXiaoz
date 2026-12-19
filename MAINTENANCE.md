@@ -7,7 +7,7 @@
 1. 在 GitHub 打开 `smartXiaoz/smartXiaoz` 仓库中的 `profile.json`。
 2. 点击编辑按钮，修改个人信息、论文或奖励（英文在顶层，中文在 `zh` 字段下）。
 3. 提交修改。
-4. GitHub Actions 会自动重建 `README.md`（默认中文）、`README_en.md`（英文）、`README_zh.md`（兼容原中文链接）、`preview.html` 和所有 SVG 视觉素材并提交。
+4. GitHub Actions 会自动重建 `README.md`（默认英文）、`README_en.md`（兼容原英文链接）、`README_zh.md`（中文）、`preview.html` 和所有 SVG 视觉素材并提交。
 
 ## 在本地更新
 

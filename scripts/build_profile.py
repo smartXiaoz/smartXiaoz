@@ -6,7 +6,7 @@
     python3 scripts/build_profile.py
 
 Outputs:
-    README.md                        Default GitHub profile (Chinese)
+    README.md                        Default GitHub profile (English)
     README_en.md                     English profile
     README_zh.md                     GitHub profile page (Chinese)
     preview.html                     Interactive bilingual local preview
@@ -431,8 +431,8 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
     video_url = 'https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/' + demo['video']
     duration = str(demo['seconds']) + (' 秒' if zh else ' s')
     nav = [
-        button('lang-en', 'English', 'README_en.md') if zh else button('lang-en-active', 'English'),
-        button('lang-zh-active', '中文') if zh else button('lang-zh', '中文', 'README.md'),
+        button('lang-en', 'English', 'README.md') if zh else button('lang-en-active', 'English'),
+        button('lang-zh-active', '中文') if zh else button('lang-zh', '中文', 'README_zh.md'),
         button('btn-email', 'Email', 'mailto:' + data['email']),
         button('btn-orcid', 'ORCID', 'https://orcid.org/' + data['orcid']),
     ]
@@ -481,7 +481,7 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
 
 
 PREVIEW_TEMPLATE = Template('''<!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -623,8 +623,8 @@ html[data-lang="zh"] span[data-i18n="en"], html[data-lang="zh"] a[data-i18n="en"
     <div class="topbar-brand">smartXiaoz · Profile Preview</div>
     <div class="controls">
       <div class="seg" role="group" aria-label="Language">
-        <button id="btn-en" onclick="setLang('en')">EN</button>
-        <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-zh" onclick="setLang('zh')">中文</button>
       </div>
       <div class="seg" role="group" aria-label="Theme">
         <button id="btn-light" onclick="setTheme('light')">Light</button>
@@ -784,12 +784,12 @@ def main() -> None:
 
     badge_widths = write_badges(data)
 
-    # Keep the original Chinese URL working for existing profile links.
-    chinese = build_readme(data, "zh", badge_widths)
-    for filename in ("README.md", "README_zh.md"):
-        (ROOT / filename).write_text(chinese, encoding="utf-8", newline="\n")
-    (ROOT / "README_en.md").write_text(
-        build_readme(data, "en", badge_widths), encoding="utf-8", newline="\n"
+    # Retain the dedicated English URL for existing links.
+    english = build_readme(data, "en", badge_widths)
+    for filename in ("README.md", "README_en.md"):
+        (ROOT / filename).write_text(english, encoding="utf-8", newline="\n")
+    (ROOT / "README_zh.md").write_text(
+        build_readme(data, "zh", badge_widths), encoding="utf-8", newline="\n"
     )
     (ROOT / "preview.html").write_text(
         build_preview(data), encoding="utf-8", newline="\n"
