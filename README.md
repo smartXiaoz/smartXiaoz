@@ -8,8 +8,8 @@ I’m an associate researcher in Prof. Bei Peng’s group at the University of E
 
 I’m responsible for perception and motion control on AIQ (爱湫), the humanoid robot our team developed.
 
-<p align="center"><a href="https://cdn.jsdelivr.net/gh/smartXiaoz/smartXiaoz@18469957de3d010bd6ea565043a14b9a28d78913/assets/aiq-running.mp4"><img src="assets/aiq-running.webp" width="608" alt="AIQ outdoor run"><br>
-AIQ outdoor run</a> &nbsp;·&nbsp; 12 s &nbsp;·&nbsp; <a href="https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/assets/aiq-running.mp4">MP4</a></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/smartXiaoz/smartXiaoz@d907cef516f1a35b1463847426b7035666ea9d5d/assets/aiq-motion.mp4"><img src="assets/aiq-motion.webp" width="608" alt="AIQ in motion"><br>
+AIQ in motion</a> &nbsp;·&nbsp; 14 s &nbsp;·&nbsp; <a href="https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/assets/aiq-motion.mp4">MP4</a></p>
 
 ## Selected Publications
 

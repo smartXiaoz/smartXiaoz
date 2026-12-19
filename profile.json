@@ -193,11 +193,11 @@
   },
   "education": "I earned my Ph.D. in mechanical engineering (robotics) at UESTC under the supervision of Prof. Bei Peng. From 2024 to 2025, I was a CSC-funded visiting Ph.D. student at Nanyang Technological University in Singapore, where I worked with Prof. Tee Hiang Cheng.",
   "demo": {
-    "video": "assets/aiq-running.mp4",
-    "preview": "assets/aiq-running.webp",
-    "caption": "AIQ outdoor run",
-    "caption_zh": "爱湫户外跑步测试",
-    "seconds": 12,
-    "playback": "https://cdn.jsdelivr.net/gh/smartXiaoz/smartXiaoz@18469957de3d010bd6ea565043a14b9a28d78913/assets/aiq-running.mp4"
+    "video": "assets/aiq-motion.mp4",
+    "preview": "assets/aiq-motion.webp",
+    "caption": "AIQ in motion",
+    "caption_zh": "爱湫运动演示",
+    "seconds": 14,
+    "playback": "https://cdn.jsdelivr.net/gh/smartXiaoz/smartXiaoz@d907cef516f1a35b1463847426b7035666ea9d5d/assets/aiq-motion.mp4"
   }
 }
