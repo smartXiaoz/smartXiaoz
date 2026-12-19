@@ -423,9 +423,9 @@ def build_readme(data: dict, lang: str, badge_widths: dict[str, int]) -> str:
         picture_tag(banner, alt, '100%'),
         f'<p align="center">{" ".join(nav)}</p>',
         *local['bio'],
-        f'<p align="center"><a href="{video_url}">'
+        f'<p align="center"><a href="{esc(demo["playback"])}">'
         f'<img src="{esc(demo["preview"])}" width="608" alt="{caption}"><br>\n'
-        f'{caption}</a> &nbsp;·&nbsp; {duration} &nbsp;·&nbsp; MP4</p>',
+        f'{caption}</a> &nbsp;·&nbsp; {duration} &nbsp;·&nbsp; <a href="{video_url}">MP4</a></p>' ,
     ]
     papers = data['publications']
     out.append(f'## 代表性论文（{len(papers)} 篇）' if zh else '## Selected Publications')

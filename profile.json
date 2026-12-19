@@ -197,6 +197,7 @@
     "preview": "assets/aiq-running.webp",
     "caption": "AIQ outdoor run",
     "caption_zh": "爱湫户外跑步测试",
-    "seconds": 12
+    "seconds": 12,
+    "playback": "https://cdn.jsdelivr.net/gh/smartXiaoz/smartXiaoz@18469957de3d010bd6ea565043a14b9a28d78913/assets/aiq-running.mp4"
   }
 }

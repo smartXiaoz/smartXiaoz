@@ -8,8 +8,8 @@
 
 目前，我负责团队自研人形机器人“爱湫”（AIQ）的感知与运动控制。
 
-<p align="center"><a href="https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/assets/aiq-running.mp4"><img src="assets/aiq-running.webp" width="608" alt="爱湫户外跑步测试"><br>
-爱湫户外跑步测试</a> &nbsp;·&nbsp; 12 秒 &nbsp;·&nbsp; MP4</p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/smartXiaoz/smartXiaoz@18469957de3d010bd6ea565043a14b9a28d78913/assets/aiq-running.mp4"><img src="assets/aiq-running.webp" width="608" alt="爱湫户外跑步测试"><br>
+爱湫户外跑步测试</a> &nbsp;·&nbsp; 12 秒 &nbsp;·&nbsp; <a href="https://raw.githubusercontent.com/smartXiaoz/smartXiaoz/main/assets/aiq-running.mp4">MP4</a></p>
 
 ## 代表性论文（6 篇）
 
